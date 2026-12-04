@@ -968,8 +968,8 @@ document.querySelectorAll('.concept button').forEach(b => b.addEventListener('cl
   S.concept = b.dataset.concept; cam.drag = 0;
   document.querySelectorAll('.concept button').forEach(x => x.classList.toggle('on', x === b));
   stage.classList.toggle('core', S.concept === 'core'); stage.classList.toggle('house', S.concept === 'house');
-  const u = new URL(location.href); u.searchParams.set('concept', S.concept); history.replaceState(null, '', u);
   buildLabels(); layout();
+  try { const u = new URL(location.href); u.searchParams.set('concept', S.concept); history.replaceState(null, '', u); } catch (_) { /* sandboxed viewers may refuse URL changes */ }
 }));
 
 // situations
