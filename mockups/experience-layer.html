@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience · Claims Operations Hub (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: oklch(0.175 0.012 35);
+  --bg-2: oklch(0.198 0.013 35);
+  --bg-3: oklch(0.245 0.015 35);
+  --line: oklch(0.32 0.014 35 / .65);
+  --ink: oklch(0.95 0.008 70);
+  --ink-2: oklch(0.80 0.012 60);
+  --ink-3: oklch(0.63 0.014 50);
+  --brand: oklch(0.52 0.19 25);
+  --ember: oklch(0.72 0.17 42);
+  --watch: oklch(0.83 0.12 78);
+  --calm: oklch(0.82 0.075 172);
+  --ex: oklch(0.64 0.18 22);
+  --wf: oklch(0.70 0.14 290);
+  --pc: oklch(0.80 0.13 75);
+  --di: oklch(0.74 0.13 155);
+  --kn: oklch(0.70 0.13 255);
+  --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Geist", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit}
+[data-l=experience]{--lc:var(--ex)} [data-l=workflow]{--lc:var(--wf)} [data-l=process]{--lc:var(--pc)} [data-l=data]{--lc:var(--di)} [data-l=knowledge]{--lc:var(--kn)}
+[data-s=steady]{--sc:var(--calm)} [data-s=watch]{--sc:var(--watch)} [data-s=strain]{--sc:var(--ember)}
+
+.app{display:grid;grid-template-rows:60px minmax(0,1fr);height:100vh;min-height:700px}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;gap:26px;padding:0 20px 0 22px;border-bottom:1px solid var(--line);min-width:0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{color:var(--ex)}
+.layers-nav{display:flex;gap:2px;flex:1;min-width:0;overflow:hidden}
+.layers-nav button{all:unset;display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:8px;color:var(--ink-3);font-size:13px;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s}
+.layers-nav button i{width:7px;height:7px;border-radius:2px;background:var(--lc);opacity:.85}
+.layers-nav button:hover{color:var(--ink-2)}
+.layers-nav button.on{color:var(--ink);background:var(--bg-3)}
+.layers-nav button:focus-visible{outline:2px solid var(--ink-3);outline-offset:1px}
+.concept{display:flex;align-items:center;gap:2px;padding:3px;border:1px dashed var(--line);border-radius:10px;font-size:12px;white-space:nowrap}
+.concept > span{padding:0 8px 0 6px;color:var(--ink-3);font:500 10.5px/1 var(--mono)}
+.concept button{all:unset;cursor:pointer;padding:6px 10px;border-radius:7px;color:var(--ink-3);transition:color .2s,background .2s}
+.concept button.on{background:var(--ink);color:var(--bg);font-weight:500}
+.concept button:focus-visible{outline:2px solid var(--ink-3)}
+.who{display:flex;gap:10px;align-items:center;white-space:nowrap}
+.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:oklch(0.32 0.05 28);font-size:11.5px;font-weight:600;letter-spacing:.02em}
+.who b{font-weight:500;font-size:13px;display:block}
+.who small{display:block;color:var(--ink-3);font-size:11.5px}
+
+/* ---------- main ---------- */
+main{display:grid;grid-template-columns:minmax(0,1fr) 404px;min-height:0}
+.stage{position:relative;overflow:hidden;min-height:0;
+  background:
+    radial-gradient(900px 560px at 50% 60%, oklch(0.225 0.022 32) 0%, transparent 72%),
+    radial-gradient(1400px 900px at 50% 120%, oklch(0.2 0.02 30) 0%, transparent 60%),
+    var(--bg)}
+canvas#scene{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas#scene:active{cursor:grabbing}
+.labels{position:absolute;inset:0;pointer-events:none;z-index:2}
+
+.topblock{position:absolute;left:32px;top:28px;max-width:min(660px, calc(100% - 64px));pointer-events:none;z-index:3}
+.eyebrow{display:flex;align-items:center;gap:9px;font:500 11.5px/1 var(--mono);color:var(--ink-3);margin-bottom:14px}
+.eyebrow .live{width:7px;height:7px;border-radius:50%;background:var(--calm);box-shadow:0 0 0 3px oklch(0.82 0.075 172 / .16);animation:live 2.4s ease-in-out infinite}
+.eyebrow.proj .live{background:var(--watch);box-shadow:0 0 0 3px oklch(0.83 0.12 78 / .16);animation:none}
+@keyframes live{50%{box-shadow:0 0 0 6px oklch(0.82 0.075 172 / 0)}}
+.verdict{font:400 clamp(24px,2.35vw,35px)/1.12 var(--serif);margin:0 0 20px;letter-spacing:-.004em;text-wrap:balance}
+.verdict em{font-style:italic;color:var(--accent,var(--ember))}
+.promises{display:flex;gap:28px;list-style:none;padding:0;margin:0}
+.promises li{display:grid;grid-template-columns:16px 1fr;column-gap:9px;max-width:206px}
+.promises svg{grid-row:span 2;margin-top:2px;color:var(--sc)}
+.promises b{font-weight:500;font-size:12.5px;white-space:nowrap}
+.promises b span{color:var(--sc);font-weight:500;margin-left:6px;font-size:12px}
+.promises small{font-size:11.5px;color:var(--ink-3);line-height:1.35}
+
+.col{position:absolute;top:50%;width:170px;z-index:2;pointer-events:none;transform:translateY(-50%)}
+.col.inputs{left:28px}
+.col.outcomes{right:28px}
+.col h3{font:500 11px/1 var(--mono);color:var(--ink-3);margin:0 0 5px;letter-spacing:.02em}
+.col > p{font-size:11.5px;color:var(--ink-3);margin:0 0 12px}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:10px 0;border-top:1px solid var(--line)}
+.col li b{display:block;font-size:12.5px;font-weight:500}
+.col li span{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.35;margin-top:2px}
+.col li span.hot{color:var(--watch)}
+
+.time{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:min(520px, calc(100% - 64px));z-index:3}
+.time-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--ink-3)}
+.time-head b{font:500 11px/1 var(--mono);color:var(--ink-2)}
+.time-head #tlabel{color:var(--ink);font-weight:500}
+.time input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:6px 0 0;cursor:pointer;--p:0%;--tc:var(--ember)}
+.time input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--tc) var(--p),oklch(0.34 0.014 35) var(--p))}
+.time input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:oklch(0.34 0.014 35)}
+.time input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--tc)}
+.time input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);margin-top:-6px;box-shadow:0 0 0 5px oklch(0.95 0.008 70 / .1)}
+.time input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ink)}
+.time input[type=range]:focus-visible{outline:none}
+.time input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px oklch(0.95 0.008 70 / .3)}
+.ticks{display:flex;justify-content:space-between;font:500 10.5px/1 var(--mono);color:var(--ink-3);margin-top:2px}
+.time-note{text-align:center;font-size:11.5px;color:var(--ink-3);margin-top:9px}
+
+.toast{position:absolute;left:50%;bottom:118px;transform:translate(-50%,10px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease);z-index:5;max-width:min(520px,90%);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 3D labels */
+.ntag{position:absolute;left:0;top:0;width:214px;text-align:center;transition:opacity .4s var(--ease);text-shadow:0 1px 12px var(--bg),0 0 3px var(--bg)}
+.ntag .h{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.ntag .h i{width:7px;height:7px;border-radius:2px;background:var(--lc)}
+.ntag .l{font-size:11.5px;line-height:1.35;color:var(--ink-2);margin-top:4px}
+.pill{display:inline-block;font:500 9.5px/1 var(--mono);letter-spacing:.02em;padding:3px 6px 3px;border-radius:999px;color:var(--sc);border:1px solid color-mix(in oklch, var(--sc) 50%, transparent);text-shadow:none;white-space:nowrap}
+.ntag.dim,.flabel.dim{opacity:.36}
+.ntag.hover .h b,.flabel.hover .nm b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ctag{position:absolute;left:0;top:0;width:190px;text-align:center;text-shadow:0 1px 12px var(--bg)}
+.ctag .nm{font:400 23px/1 var(--serif)}
+.ctag .l{font-size:11.5px;color:var(--ink-2);margin-top:5px}
+
+.flabel{position:absolute;left:0;top:0;font-size:12px;white-space:nowrap;transition:opacity .4s var(--ease);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.flabel .row{display:flex;align-items:center;gap:9px}
+.flabel .nm{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.flabel .nm b{font-weight:600}
+.flabel .nm i{width:7px;height:7px;border-radius:2px;background:var(--lc)}
+.flabel .l{display:block;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2);font-size:11.5px;margin:2px 0 0 14px}
+.flabel .pill{flex:0 0 auto;background:oklch(0.17 0.012 35 / .6)}
+.flabel.x .nm b{font:400 18px/1 var(--serif)}
+.rv{position:absolute;left:0;top:0;text-align:center;color:oklch(0.97 0.02 30);line-height:1.2;font-weight:500}
+.rv i{display:block;width:7px;height:7px;border-radius:50%;margin:0 auto 5px;background:var(--sc);box-shadow:0 0 0 2px oklch(0.97 0.02 30 / .85)}
+.fv{position:absolute;left:0;top:0;font:500 10px/1 var(--mono);letter-spacing:.3em;color:oklch(0.95 0.03 30 / .85);white-space:nowrap}
+.fd{position:absolute;left:0;top:0;text-align:center;font-size:10px;line-height:1.2;color:var(--ink-3)}
+.fdt{position:absolute;left:0;top:0;font:500 10px/1 var(--mono);color:var(--ink-3);white-space:nowrap;letter-spacing:.04em}
+
+/* ---------- side panel ---------- */
+.panel{background:var(--bg-2);border-left:1px solid var(--line);overflow-y:auto;padding:26px 24px 30px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.panel h2{font:400 30px/1.05 var(--serif);margin:0 0 6px;letter-spacing:-.005em}
+.panel .sub{color:var(--ink-3);font-size:12.5px;margin:0 0 18px}
+.sits{list-style:none;margin:0;padding:0}
+.sit{border-top:1px solid var(--line)}
+.sit-head{all:unset;display:block;width:100%;padding:16px 0 16px;cursor:pointer;box-sizing:border-box}
+.sit-head:focus-visible{outline:2px solid var(--ink-3);outline-offset:2px;border-radius:4px}
+.tag{font:500 10.5px/1 var(--mono);letter-spacing:.02em;display:inline-flex;align-items:center;gap:7px}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.t-strain{color:var(--ember)} .t-watch{color:var(--watch)} .t-calm{color:var(--calm)}
+.sit-title{display:block;font-size:15.5px;font-weight:500;line-height:1.3;margin:9px 0 10px;letter-spacing:-.006em;text-wrap:pretty}
+.chips{display:flex;flex-wrap:wrap;gap:4px 12px}
+.chips i{font-style:normal;font-size:11.5px;color:var(--ink-3);display:inline-flex;align-items:center;gap:6px;cursor:default;transition:color .2s}
+.chips i::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--lc)}
+.chips i:hover{color:var(--ink)}
+.chips .from{color:var(--ink-3);font-size:11.5px}
+.sit-body{display:none;padding:2px 0 22px}
+.sit.open .sit-body{display:block;animation:open .45s var(--ease)}
+@keyframes open{from{opacity:0;transform:translateY(-4px)}}
+.sit:not(.open) .sit-head:hover .sit-title{color:var(--ink-2)}
+.blk{margin:0 0 18px}
+.blk h4{font:500 10.5px/1 var(--mono);color:var(--ink-3);margin:0 0 9px;letter-spacing:.02em}
+.seeing{list-style:none;margin:0;padding:0}
+.seeing li{display:grid;grid-template-columns:12px 1fr;gap:9px;margin:0 0 9px;font-size:13px;color:var(--ink-2);line-height:1.45}
+.seeing li > i{width:7px;height:7px;border-radius:2px;margin-top:6px;background:var(--lc)}
+.seeing b{color:var(--ink);font-weight:500}
+.means{font:400 20px/1.22 var(--serif);color:var(--ink);margin:0;text-wrap:pretty}
+.risk{font-size:13px;color:var(--ink-2);border-left:2px solid var(--ember);padding:1px 0 1px 11px;margin:0}
+.actions{list-style:none;counter-reset:a;padding:0;margin:0}
+.actions li{counter-increment:a;display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.actions li:last-child{border-bottom:0}
+.actions li::before{content:counter(a);font:500 11px/1 var(--mono);color:var(--ink-3);padding-top:4px}
+.actions label{display:flex;gap:8px;align-items:flex-start}
+.actions input{display:none;margin:3px 0 0;accent-color:var(--brand)}
+.sit.adjusting .actions input{display:block}
+.actions em{grid-column:2;font-style:normal;color:var(--ink-3);font-size:11.5px}
+.actions em.you{color:var(--watch)}
+.decide{display:flex;gap:8px;margin:18px 0 14px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:500;border:1px solid var(--line);color:var(--ink);transition:background .2s,border-color .2s,transform .1s}
+.btn:hover{background:var(--bg-3)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--ink-3);outline-offset:2px}
+.btn.primary{background:var(--brand);border-color:transparent;color:oklch(0.98 0.01 30)}
+.btn.primary:hover{background:oklch(0.57 0.19 25)}
+.btn.small{padding:6px 10px;font-size:12px}
+.done{display:none;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 14px;padding:11px 12px;border-radius:10px;background:oklch(0.82 0.075 172 / .09);border:1px solid oklch(0.82 0.075 172 / .25);font-size:12.5px;color:var(--calm)}
+.sit.approved .done{display:flex}
+.sit.approved .decide{display:none}
+.link{all:unset;cursor:pointer;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;font-size:12px}
+.check{display:flex;align-items:center;gap:6px 8px;font-size:12.5px;color:var(--ink-3);flex-wrap:wrap}
+.check .q{margin-right:2px}
+.check .ok{color:var(--calm)}
+.fix{display:none;width:100%;gap:6px;margin-top:4px}
+.check.fixing .fix{display:flex}
+.fix input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--ink);font:inherit;font-size:12.5px}
+.fix input:focus{outline:none;border-color:var(--ink-3)}
+.conf{font-size:11.5px;color:var(--ink-3);margin-top:12px}
+.foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-3)}
+
+@media (max-width:1240px){ main{grid-template-columns:minmax(0,1fr) 360px} .layers-nav button{padding:7px 8px;font-size:12.5px} }
+@media (max-width:1080px){ .layers-nav{display:none} }
+@media (max-width:980px){
+  body{overflow:auto} .app{height:auto}
+  main{grid-template-columns:1fr} .stage{height:780px} .panel{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:760px){ .col{display:none} .promises{flex-direction:column;gap:10px} }
+@media (prefers-reduced-motion: reduce){ .eyebrow .live{animation:none} .sit.open .sit-body{animation:none} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5.5 9v10.5h13V9"/><circle cx="12" cy="14" r="2.2" fill="currentColor" stroke="none"/></svg>
+      <span>Operations Hub</span>
+    </div>
+    <nav class="layers-nav" aria-label="Operating model layers">
+      <button type="button" class="on" data-l="experience" data-layer="experience" aria-current="page"><i></i>Experience</button>
+      <button type="button" data-l="workflow" data-layer="workflow"><i></i>Workflow &amp; Orchestration</button>
+      <button type="button" data-l="process" data-layer="process"><i></i>Process &amp; Context</button>
+      <button type="button" data-l="data" data-layer="data"><i></i>Data &amp; Insights</button>
+      <button type="button" data-l="knowledge" data-layer="knowledge"><i></i>Knowledge</button>
+    </nav>
+    <div class="concept" role="group" aria-label="Mockup concept">
+      <span>MOCKUP</span>
+      <button type="button" data-concept="core" class="on">A · Operating Core</button>
+      <button type="button" data-concept="house">B · Glass House</button>
+    </div>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">CD</span>
+      <div><b>Claims Director</b><small>Fri 4 Dec · 9:12 AM</small></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage core" id="stage" aria-label="Experience layer: quality of the claims operation">
+      <canvas id="scene" role="img" aria-label="3D view of the claims operating model. The Experience layer sits at the centre and combines what the other four layers report."></canvas>
+      <div class="labels" id="labels"></div>
+
+      <div class="topblock" id="topblock">
+        <div class="eyebrow" id="eyebrow"><span class="live"></span><span id="eyebrowText">Claims operation · right now</span></div>
+        <h1 class="verdict" id="verdict"></h1>
+        <ul class="promises" id="promises" aria-label="How well the operation is keeping its three promises"></ul>
+      </div>
+
+      <aside class="col inputs" id="inputs" aria-label="Inputs">
+        <h3>INPUTS</h3>
+        <p>Signals coming in</p>
+        <ul>
+          <li><b>Claimants</b><span>1,240 contacts today · <span class="hot" style="display:inline">31% asking for status</span></span></li>
+          <li><b>Employers &amp; advisors</b><span>1 restructuring notice · 4 escalations</span></li>
+          <li><b>Claims team</b><span>46 assessors · 3 seniors at 130% load</span></li>
+          <li><b>Partners &amp; external</b><span>Clinic portal change · new dental fee guide</span></li>
+        </ul>
+      </aside>
+      <aside class="col outcomes" id="outcomes" aria-label="Outcomes">
+        <h3>OUTCOMES</h3>
+        <p>Where you come in</p>
+        <ul>
+          <li><b>Decision rights</b><span id="o-dec"></span></li>
+          <li><b>Exceptions</b><span id="o-exc"></span></li>
+          <li><b>Monitoring &amp; control</b><span id="o-mon"></span></li>
+        </ul>
+      </aside>
+
+      <div class="time" id="time">
+        <div class="time-head"><b>NOW → NEXT</b><span id="tlabel">Now · Fri 4 Dec</span></div>
+        <input type="range" id="t" min="0" max="3" step="0.01" value="0" aria-label="Look ahead in time">
+        <div class="ticks"><span>Now</span><span>Mon</span><span>Wed</span><span>Next Fri</span></div>
+        <div class="time-note" id="tnote">Drag to see where the operation is heading</div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <aside class="panel" aria-label="Situations that need you">
+      <h2>What needs you</h2>
+      <p class="sub" id="panelSub">3 situations, each pieced together from the layers below</p>
+
+      <ol class="sits" id="sits">
+        <!-- Situation 1 -->
+        <li class="sit open" data-id="s1" data-layers="workflow process data">
+          <button type="button" class="sit-head" aria-expanded="true">
+            <span class="tag t-strain" data-tag="t-strain">Needs you today</span>
+            <span class="sit-title">Disability decisions are slowing, and it gets worse next week</span>
+            <span class="chips"><span class="from">From</span><i data-l="workflow">Workflow</i><i data-l="process">Process &amp; Context</i><i data-l="data">Data &amp; Insights</i></span>
+          </button>
+          <div class="sit-body">
+            <div class="blk"><h4>WHAT WE'RE SEEING</h4>
+              <ul class="seeing">
+                <li data-l="workflow"><i></i><p style="margin:0">Doctors' reports from <b>Northshore Clinic Network</b> have stalled since they moved to a new portal on 26 Nov. Our follow-up agent can't reach it. <b>214 claims</b> are waiting.</p></li>
+                <li data-l="process"><i></i><p style="margin:0">Since the 1 Nov rule change, <b>every mental-health claim</b> goes to senior review. Three senior assessors now hold 40% of the queue.</p></li>
+                <li data-l="data"><i></i><p style="margin:0">A large employer client announced a restructuring. Expect <b>about 120 extra</b> short-term disability claims from next week.</p></li>
+              </ul></div>
+            <div class="blk"><h4>WHAT IT MEANS</h4><p class="means">This is a setup problem, not a volume problem. Work is waiting on a channel we can't reach and a rule that sends everything to three people. The surge will land on the same bottleneck.</p></div>
+            <div class="blk"><h4>IF WE DO NOTHING</h4><p class="risk">By next Friday, decisions take 17 days instead of 9. About 60 claimants miss their first benefit payment, and the employer is likely to escalate.</p></div>
+            <div class="blk"><h4>WHAT TO DO</h4>
+              <ol class="actions">
+                <li><label><input type="checkbox" checked><span>Connect the follow-up agent to the new clinic portal</span></label><em>Workflow team · today</em></li>
+                <li><label><input type="checkbox" checked><span>Make senior review risk-based for mental-health claims</span></label><em class="you">Your decision</em></li>
+                <li><label><input type="checkbox" checked><span>Pre-assign the employer surge to Team B</span></label><em>Automatic once approved</em></li>
+                <li><label><input type="checkbox" checked><span>Send a status update to the 214 waiting claimants</span></label><em>Automatic once approved</em></li>
+              </ol></div>
+            <div class="decide">
+              <button type="button" class="btn primary" data-act="approve" data-label="Approve all 4">Approve all 4</button>
+              <button type="button" class="btn" data-act="adjust">Adjust</button>
+              <button type="button" class="btn" data-act="escalate">Escalate</button>
+            </div>
+            <div class="done"><span class="done-text"></span><button type="button" class="link" data-act="undo">Undo</button></div>
+            <div class="check"><span class="q">Is this read right?</span><button type="button" class="btn small" data-act="yes">Yes</button><button type="button" class="btn small" data-act="no">Not quite</button>
+              <div class="fix"><input type="text" placeholder="What's the real cause?" aria-label="What's the real cause?"><button type="button" class="btn small" data-act="send">Send</button></div>
+            </div>
+            <div class="conf">Confidence: high · three layers point the same way</div>
+          </div>
+        </li>
+
+        <!-- Situation 2 -->
+        <li class="sit" data-id="s2" data-layers="knowledge">
+          <button type="button" class="sit-head" aria-expanded="false">
+            <span class="tag t-watch" data-tag="t-watch">This week</span>
+            <span class="sit-title">Newer assessors are applying the same rule differently</span>
+            <span class="chips"><span class="from">From</span><i data-l="knowledge">Knowledge</i></span>
+          </button>
+          <div class="sit-body">
+            <div class="blk"><h4>WHAT WE'RE SEEING</h4>
+              <ul class="seeing">
+                <li data-l="knowledge"><i></i><p style="margin:0">The CPP Disability offset guidance was searched <b>140 times today</b>, mostly by assessors in their first year. Their last 30 decisions apply it <b>three different ways</b>.</p></li>
+              </ul></div>
+            <div class="blk"><h4>WHAT IT MEANS</h4><p class="means">The guidance was updated on 15 Oct, but it lives in a PDF that never shows up where assessors work. People are guessing.</p></div>
+            <div class="blk"><h4>IF WE DO NOTHING</h4><p class="risk">Benefit amounts keep varying. Some claimants are overpaid and later asked to pay it back, which costs trust.</p></div>
+            <div class="blk"><h4>WHAT TO DO</h4>
+              <ol class="actions">
+                <li><label><input type="checkbox" checked><span>Put the updated guidance into the assessor workspace as a checklist step</span></label><em>Knowledge team · today</em></li>
+                <li><label><input type="checkbox" checked><span>Re-check the 30 recent decisions: AI flags, a senior confirms</span></label><em>Team leads · this week</em></li>
+                <li><label><input type="checkbox" checked><span>Hold a 15-minute huddle with first-year assessors</span></label><em>Team leads · Monday</em></li>
+              </ol></div>
+            <div class="decide">
+              <button type="button" class="btn primary" data-act="approve" data-label="Approve all 3">Approve all 3</button>
+              <button type="button" class="btn" data-act="adjust">Adjust</button>
+              <button type="button" class="btn" data-act="escalate">Escalate</button>
+            </div>
+            <div class="done"><span class="done-text"></span><button type="button" class="link" data-act="undo">Undo</button></div>
+            <div class="check"><span class="q">Is this read right?</span><button type="button" class="btn small" data-act="yes">Yes</button><button type="button" class="btn small" data-act="no">Not quite</button>
+              <div class="fix"><input type="text" placeholder="What's the real cause?" aria-label="What's the real cause?"><button type="button" class="btn small" data-act="send">Send</button></div>
+            </div>
+            <div class="conf">Confidence: medium · one layer, clear pattern in 30 decisions</div>
+          </div>
+        </li>
+
+        <!-- Situation 3 -->
+        <li class="sit" data-id="s3" data-layers="process data">
+          <button type="button" class="sit-head" aria-expanded="false">
+            <span class="tag t-watch" data-tag="t-watch">Watch</span>
+            <span class="sit-title">AI auto-approvals on small health claims are drifting up</span>
+            <span class="chips"><span class="from">From</span><i data-l="process">Process &amp; Context</i><i data-l="data">Data &amp; Insights</i></span>
+          </button>
+          <div class="sit-body">
+            <div class="blk"><h4>WHAT WE'RE SEEING</h4>
+              <ul class="seeing">
+                <li data-l="process"><i></i><p style="margin:0">Auto-approvals on health and dental claims under $500 rose from <b>71% to 83%</b> this week. The approved limit is 85%.</p></li>
+                <li data-l="data"><i></i><p style="margin:0">Most of the rise is dental claims since the <b>new provincial fee guide</b> took effect.</p></li>
+              </ul></div>
+            <div class="blk"><h4>WHAT IT MEANS</h4><p class="means">Probably a genuine shift from the new fee guide. It could also be claims shaped to fit under the threshold. Either way, this is your call, not the AI's.</p></div>
+            <div class="blk"><h4>IF WE DO NOTHING</h4><p class="risk">It crosses the 85% limit on Tuesday. Auto-approval then pauses and about 900 claims drop into the manual queue.</p></div>
+            <div class="blk"><h4>WHAT TO DO</h4>
+              <ol class="actions">
+                <li><label><input type="checkbox" checked><span>Have a person review a sample of 50 auto-approved claims</span></label><em>Quality team · by Monday</em></li>
+                <li><label><input type="checkbox" checked><span>Keep the 85% limit while the sample runs</span></label><em class="you">Your decision</em></li>
+              </ol></div>
+            <div class="decide">
+              <button type="button" class="btn primary" data-act="approve" data-label="Approve both">Approve both</button>
+              <button type="button" class="btn" data-act="adjust">Adjust</button>
+              <button type="button" class="btn" data-act="escalate">Escalate</button>
+            </div>
+            <div class="done"><span class="done-text"></span><button type="button" class="link" data-act="undo">Undo</button></div>
+            <div class="check"><span class="q">Is this read right?</span><button type="button" class="btn small" data-act="yes">Yes</button><button type="button" class="btn small" data-act="no">Not quite</button>
+              <div class="fix"><input type="text" placeholder="What's the real cause?" aria-label="What's the real cause?"><button type="button" class="btn small" data-act="send">Send</button></div>
+            </div>
+            <div class="conf">Confidence: medium · two layers, early signal</div>
+          </div>
+        </li>
+      </ol>
+      <div class="foot">Mockup with illustrative data. Click a layer in the 3D view to see where it would lead.</div>
+    </aside>
+  </main>
+</div>
+
+<script>
+(() => {
+/* ================= helpers ================= */
+const TAU = Math.PI * 2;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const frac = v => v - Math.floor(v);
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${clamp(a, 0, 1).toFixed(3)})`;
+const rotX = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; };
+const rotY = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c]; };
+const rotZ = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]]; };
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const $ = s => document.querySelector(s);
+
+/* ================= palette ================= */
+const C = { ember: [255, 110, 66], watch: [242, 188, 100], calm: [142, 210, 192], white: [252, 244, 236] };
+const LAYERS = {
+  experience: { name: 'Experience', rgb: [234, 86, 90] },
+  workflow:   { name: 'Workflow & Orchestration', rgb: [158, 142, 242] },
+  process:    { name: 'Process & Context', rgb: [236, 178, 86] },
+  data:       { name: 'Data & Insights', rgb: [98, 198, 142] },
+  knowledge:  { name: 'Knowledge', rgb: [106, 158, 242] },
+};
+const LIDS = ['workflow', 'process', 'data', 'knowledge'];
+const SIT_LAYERS = { s1: ['workflow', 'process', 'data'], s2: ['knowledge'], s3: ['process', 'data'] };
+const strainMix = v => clamp((v - 0.3) / 0.42, 0, 1);
+const stateRGB = v => v < 0.4 ? mix(C.calm, C.watch, clamp((v - 0.22) / 0.14, 0, 1)) : mix(C.watch, C.ember, clamp((v - 0.48) / 0.14, 0, 1));
+const stateOf = v => v >= 0.6 ? { k: 'strain', w: 'Under strain' } : v >= 0.33 ? { k: 'watch', w: 'Watch' } : { k: 'steady', w: 'Steady' };
+
+/* ================= model ================= */
+const S = {
+  concept: new URLSearchParams(location.search).get('concept') === 'house' ? 'house' : 'core',
+  t: 0, approved: { s1: false, s2: false, s3: false }, selected: 's1', hover: null,
+};
+function sev(id, t = S.t) {
+  const a = S.approved[id];
+  if (id === 's1') return a ? clamp(0.7 * (0.8 - 0.24 * t), 0.06, 1) : clamp(0.7 + 0.1 * t, 0, 1);
+  if (id === 's2') return a ? clamp(0.5 * (0.7 - 0.22 * t), 0.05, 1) : clamp(0.5 + 0.07 * t, 0, 1);
+  return a ? clamp(0.36 * (0.7 - 0.22 * t), 0.05, 1) : clamp(0.36 + 0.09 * t, 0, 1);
+}
+function layerStrain(id) {
+  const s1 = sev('s1'), s2 = sev('s2'), s3 = sev('s3');
+  switch (id) {
+    case 'workflow': return s1;
+    case 'process': return Math.max(s1 * 0.85, s3 * 0.95);
+    case 'data': return Math.max(s1 * 0.55, s3 * 0.4);
+    case 'knowledge': return s2;
+    default: return Math.max(s1, s2, s3) * 0.92;
+  }
+}
+function metrics(t = S.t) {
+  const a = S.approved;
+  return {
+    waiting: Math.round(a.s1 ? 214 * Math.max(0.08, 1 - 0.3 * t) : 214 + 39 * t),
+    days: a.s1 ? Math.max(6.5, 9 - 1.0 * t) : 9 + 2.7 * t,
+    noUpdate: Math.round(a.s1 ? 0 : 214 + 39 * t),
+    searches: Math.round(a.s2 ? 140 * Math.max(0.1, 0.45 - 0.12 * t) : 140 + 18 * t),
+    auto: a.s3 ? 83 - 1.2 * t : 83 + 1.2 * t,
+  };
+}
+const DAYS = ['Fri 4 Dec', 'Mon 7 Dec', 'Wed 9 Dec', 'Fri 11 Dec'];
+const DAYWORD = ['today', 'Monday', 'Wednesday', 'next Friday'];
+const openCount = () => ['s1', 's2', 's3'].filter(k => !S.approved[k]).length;
+
+function layerLine(id) {
+  const m = metrics(), a = S.approved;
+  switch (id) {
+    case 'workflow': return a.s1 ? `Agent reconnected · ${m.waiting} reports being chased` : `${m.waiting} claims stuck waiting on doctors' reports`;
+    case 'process':
+      if (!a.s1) return 'Every mental-health claim sent to 3 seniors';
+      if (!a.s3) return m.auto >= 85 ? 'AI over its 85% approval limit · paused' : `AI auto-approvals at ${Math.round(m.auto)}% · limit is 85%`;
+      return 'Risk-based review live · AI sample under review';
+    case 'data': return a.s1 ? 'Employer surge pre-assigned to Team B' : '~120 extra claims coming from one employer';
+    case 'knowledge': return a.s2 ? 'Offset guidance now in the assessor workspace' : `Offset guidance searched ${m.searches}× today · answers vary`;
+    default: {
+      const n = openCount();
+      return n ? `${n} situation${n > 1 ? 's' : ''} need${n > 1 ? '' : 's'} you` : 'Nothing needs you right now';
+    }
+  }
+}
+function promises() {
+  const a = S.approved, m = metrics();
+  const s1 = sev('s1'), s2 = sev('s2'), s3 = sev('s3');
+  return [
+    { name: 'Connected', v: s1, why: a.s1 ? 'Clinic handoffs restored, work moving again' : 'Handoffs to one clinic network have broken' },
+    { name: 'Clear', v: Math.max(s2 * 0.9, a.s1 ? s1 * 0.5 : s1 * 0.86),
+      why: !a.s1 ? `${m.noUpdate} claimants have had no update in 5+ days` : (!a.s2 ? 'Assessors unsure how to apply the offset rule' : 'Claimants and assessors know the next step') },
+    { name: 'Easy & trusted', v: Math.max(s3 * 1.05, s2 * 0.75),
+      why: !a.s3 ? 'AI approvals drifting toward their limit' : (!a.s2 ? 'Benefit amounts vary between assessors' : 'Decisions consistent and within limits') },
+  ];
+}
+function verdict() {
+  const a = S.approved, m = metrics(), fut = S.t > 0.12, day = DAYWORD[Math.round(S.t)];
+  const n = openCount();
+  if (!a.s1) {
+    if (!fut) return 'Your claims operation is holding, but disability decisions are slowing. The cause is <em>how we’re set up</em>, not how many claims we have.';
+    return `If nothing changes, disability claimants will wait <em>${Math.round(m.days)} days</em> for a decision by ${day}, up from 9 today.`;
+  }
+  if (n === 0) return 'Everything that needed you is moving. The operation is <em>on track</em> for next week.';
+  if (!fut) return `Fixes for disability decisions are running. <em>${n === 2 ? 'Two smaller situations' : 'One smaller situation'}</em> still need${n === 2 ? '' : 's'} a look.`;
+  return m.days <= 7.01
+    ? `With today’s changes, disability decisions are <em>back to the 7-day target</em> by ${day}.`
+    : `With today’s changes, disability decisions improve to <em>${Math.round(m.days)} days</em> by ${day}.`;
+}
+
+/* ================= DOM refs ================= */
+const stage = $('#stage'), labelsEl = $('#labels'), topblock = $('#topblock');
+const verdictEl = $('#verdict'), promisesEl = $('#promises'), eyebrow = $('#eyebrow'), eyebrowText = $('#eyebrowText');
+const tInput = $('#t'), tlabel = $('#tlabel'), tnote = $('#tnote'), toastEl = $('#toast');
+const inputsEl = $('#inputs'), outcomesEl = $('#outcomes');
+let LBL = {}, ROOFV = [], FOUND = [], FVL = null, FDT = null;
+
+function el(tag, cls, html) { const d = document.createElement(tag); if (cls) d.className = cls; if (html != null) d.innerHTML = html; return d; }
+
+function buildLabels() {
+  labelsEl.innerHTML = ''; LBL = {}; ROOFV = []; FOUND = []; FVL = null; FDT = null;
+  if (S.concept === 'core') {
+    for (const id of LIDS) {
+      const d = el('div', 'ntag', `<div class="h"><i></i><b>${LAYERS[id].name}</b><span class="pill"></span></div><div class="l"></div>`);
+      d.dataset.l = id; labelsEl.append(d);
+      LBL[id] = { root: d, line: d.querySelector('.l'), pill: d.querySelector('.pill') };
+    }
+    const c = el('div', 'ctag', '<div class="nm">Experience</div><div class="l"></div>');
+    labelsEl.append(c); LBL.experience = { root: c, line: c.querySelector('.l'), pill: null };
+  } else {
+    for (const f of FLOORS) {
+      const d = el('div', 'flabel' + (f.id === 'experience' ? ' x' : ''), `<div class="row"><span class="nm"><i></i><b>${LAYERS[f.id].name}</b></span><span class="pill"></span></div><span class="l"></span>`);
+      d.dataset.l = f.id; labelsEl.append(d);
+      LBL[f.id] = { root: d, line: d.querySelector('.l'), pill: d.querySelector('.pill') };
+    }
+    ['Human in the loop', 'Simpler, faster operations', 'Trusted, insight-led decisions', 'Greater employee effectiveness', 'Sustainable growth & resilience']
+      .forEach(t => { const d = el('div', 'rv', `<i></i>${t}`); labelsEl.append(d); ROOFV.push(d); });
+    FVL = el('div', 'fv', 'FUTURE VISION'); labelsEl.append(FVL);
+    ['Scalable platforms', 'Connected data', 'Protection & security', 'Policies & standards', 'Skills & culture']
+      .forEach(t => { const d = el('div', 'fd', t); labelsEl.append(d); FOUND.push(d); });
+  }
+  refresh();
+}
+
+function refresh() {
+  const a = S.approved;
+  verdictEl.innerHTML = verdict();
+  topblock.style.setProperty('--accent', a.s1 ? 'var(--calm)' : 'var(--ember)');
+  const fut = S.t > 0.12;
+  eyebrow.classList.toggle('proj', fut);
+  eyebrowText.textContent = fut ? `Claims operation · projected for ${DAYS[Math.round(S.t)]}` : 'Claims operation · right now';
+  promisesEl.innerHTML = promises().map(p => {
+    const s = stateOf(p.v);
+    return `<li data-s="${s.k}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg><b>${p.name}<span>${s.w}</span></b><small>${p.why}</small></li>`;
+  }).join('');
+  for (const id of ['experience', ...LIDS]) {
+    const L = LBL[id]; if (!L) continue;
+    const s = stateOf(layerStrain(id));
+    L.line.textContent = layerLine(id);
+    if (L.pill) L.pill.textContent = s.w;
+    L.root.dataset.s = s.k;
+  }
+  if (ROOFV.length) {
+    const s1 = sev('s1'), s2 = sev('s2'), s3 = sev('s3');
+    const vals = [s3, s1, Math.max(s2, s3 * 0.8), Math.max(s1, s2) * 0.8, layerStrain('experience') * 0.7];
+    ROOFV.forEach((d, i) => d.dataset.s = stateOf(vals[i]).k);
+  }
+  // outcomes
+  const dec = (a.s1 ? 0 : 1) + (a.s3 ? 0 : 1), m = metrics(), n = openCount();
+  $('#o-dec').textContent = dec ? `${dec} decision${dec > 1 ? 's' : ''} only you can make` : 'Nothing waiting on you';
+  $('#o-exc').textContent = n === 3 ? '3 situations open' : n ? `${n} open, ${3 - n} moving` : 'All 3 situations moving';
+  $('#o-mon').textContent = a.s3 ? 'Sample review of 50 claims running' : m.auto >= 85 ? 'AI limit breached, auto-approval paused' : `AI approvals at ${Math.round(m.auto)}% of an 85% limit`;
+  // time control
+  tlabel.textContent = fut ? `Projected · ${DAYS[Math.round(S.t)]}` : 'Now · Fri 4 Dec';
+  tnote.textContent = !fut ? 'Drag to see where the operation is heading' : (a.s1 ? 'Projection includes the actions you approved' : 'Projection if nothing changes');
+  tInput.style.setProperty('--p', (S.t / 3 * 100) + '%');
+  tInput.style.setProperty('--tc', a.s1 ? 'var(--calm)' : 'var(--ember)');
+  $('#panelSub').textContent = n ? `${n} situation${n > 1 ? 's' : ''} open, each pieced together from the layers below` : 'Nothing open. The system will surface anything new here.';
+}
+
+/* ================= canvas & camera ================= */
+const cv = $('#scene'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, CX = 0, CY = 0, FOV = 800, BASE = 80;
+const cam = { yaw: 0, pitch: 0.4, dist: 11, drag: 0 };
+function P(x, y, z) {
+  const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+  const X = x * cy - z * sy, Z = x * sy + z * cy;
+  const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  const Y2 = y * cp + Z * sp, Z2 = -y * sp + Z * cp;
+  const zc = Z2 + cam.dist, s = FOV / zc;
+  return { x: CX + X * s, y: CY - Y2 * s, s, z: zc };
+}
+let anchors = { in: [], out: [] };
+function layout() {
+  const r = stage.getBoundingClientRect(); W = r.width; H = r.height;
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const tb = topblock.getBoundingClientRect();
+  const top = tb.bottom - r.top + 14, bottom = 124;
+  const cols = W > 760, side = cols ? 214 : 24;
+  const aw = Math.max(240, W - side * 2), ah = Math.max(240, H - top - bottom);
+  const dims = S.concept === 'core' ? [7.1, 4.5] : [6.3, 4.6];
+  BASE = Math.min(aw / dims[0], ah / dims[1]);
+  FOV = BASE * cam.dist;
+  CX = W / 2; CY = top + ah / 2 + (S.concept === 'core' ? -0.1 * BASE : 0);
+  inputsEl.style.top = outcomesEl.style.top = CY + 'px';
+  anchors = { in: [], out: [] };
+  if (cols) {
+    inputsEl.querySelectorAll('li').forEach(li => { const b = li.getBoundingClientRect(); anchors.in.push({ x: b.right - r.left + 8, y: b.top - r.top + b.height / 2 }); });
+    outcomesEl.querySelectorAll('li').forEach(li => { const b = li.getBoundingClientRect(); anchors.out.push({ x: b.left - r.left - 8, y: b.top - r.top + b.height / 2 }); });
+  }
+}
+function dot(x, y, r, c, a) { if (a <= 0.004) return; ctx.fillStyle = rgba(c, a); ctx.beginPath(); ctx.arc(x, y, Math.max(0.4, r), 0, TAU); ctx.fill(); }
+function glow(x, y, r, c, a) {
+  if (a <= 0.004 || r <= 0) return;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, rgba(c, a)); g.addColorStop(0.45, rgba(c, a * 0.35)); g.addColorStop(1, rgba(c, 0));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+}
+function poly(pts) { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); }
+function circle3(cx, cy, cz, r, seg, tf, proj = P) {
+  const out = [];
+  for (let i = 0; i <= seg; i++) { const th = i / seg * TAU; let q = [r * Math.cos(th), 0, r * Math.sin(th)]; if (tf) q = tf(q); out.push(proj(cx + q[0], cy + q[1], cz + q[2])); }
+  return out;
+}
+function cub(A, B, C2, D, u) { const v = 1 - u; return { x: v * v * v * A.x + 3 * v * v * u * B.x + 3 * v * u * u * C2.x + u * u * u * D.x, y: v * v * v * A.y + 3 * v * v * u * B.y + 3 * v * u * u * C2.y + u * u * u * D.y }; }
+function bez2(a, m, b, u) { const v = 1 - u; return [v * v * a[0] + 2 * v * u * m[0] + u * u * b[0], v * v * a[1] + 2 * v * u * m[1] + u * u * b[1], v * v * a[2] + 2 * v * u * m[2] + u * u * b[2]]; }
+
+/* ================= streams: inputs → hub → outcomes ================= */
+function stream(A, B, i, col) {
+  const dx = B.x - A.x;
+  const c1 = { x: A.x + dx * 0.5, y: A.y }, c2 = { x: B.x - dx * 0.4, y: B.y };
+  ctx.lineWidth = 1; ctx.strokeStyle = rgba(col, 0.085);
+  ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.bezierCurveTo(c1.x, c1.y, c2.x, c2.y, B.x, B.y); ctx.stroke();
+  ctx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 5; k++) {
+    const u = frac(TIME * 0.1 + k / 5 + i * 0.137), p = cub(A, c1, c2, B, u), a = Math.sin(Math.PI * u);
+    dot(p.x, p.y, 1.5, col, 0.55 * a);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+function drawStreams() {
+  if (!anchors.in.length) return;
+  const tin = S.concept === 'core' ? P(0, 0, 0) : PH(-HW - 0.04, 0.2, -0.2);
+  const tout = S.concept === 'core' ? P(0, 0, 0) : PH(HW + 0.04, 0.5, -0.2);
+  anchors.in.forEach((a, i) => stream(a, tin, i, [236, 222, 208]));
+  anchors.out.forEach((a, i) => stream(tout, a, i + 5, [255, 150, 132]));
+}
+
+/* ================= Concept A: Operating Core ================= */
+const R = 2.8, GY = -0.95;
+const ANG = { workflow: -150, process: -30, data: 30, knowledge: 150 };
+const nodePos = id => { const a = ANG[id] * Math.PI / 180; return [R * Math.cos(a), 0.06 * Math.sin(TIME * 0.7 + a * 2), R * Math.sin(a)]; };
+const CORE_PTS = (() => { const n = 150, out = [], g = Math.PI * (3 - Math.sqrt(5)); for (let i = 0; i < n; i++) { const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y * y), th = g * i; out.push([Math.cos(th) * r, y, Math.sin(th) * r]); } return out; })();
+const DATA_PTS = (() => { const r = rng(7), out = []; for (let i = 0; i < 170; i++) { let x, y, z, d; do { x = r() * 2 - 1; y = r() * 2 - 1; z = r() * 2 - 1; d = x * x + y * y + z * z; } while (d > 1 || d < 0.02); const k = 0.52; out.push([x * k, y * k, z * k, 0.6 + r() * 0.8]); } return out; })();
+
+const FORMS = {
+  workflow(p, col, st, e) {
+    const speed = 2.6 * (1 - 0.8 * st);
+    for (let r = 0; r < 3; r++) {
+      const tilt = 0.5 + r * 0.62, spin = TIME * 0.22 + r * 2.1;
+      for (let i = 0; i < 60; i++) {
+        const th = i / 60 * TAU;
+        const q = rotY(rotX([0.5 * Math.cos(th), 0, 0.5 * Math.sin(th)], tilt), spin);
+        const pp = P(p[0] + q[0], p[1] + q[1], p[2] + q[2]);
+        const pulse = Math.pow(0.5 + 0.5 * Math.sin(th * 3 - TIME * speed + r * 1.7), 6);
+        const gap = (th > 0.5 && th < 1.9) ? (1 - 0.92 * st) : 1;
+        dot(pp.x, pp.y, (0.9 + 1.4 * pulse) * pp.s / BASE, mix(col, C.white, 0.3 * pulse), (0.16 + 0.8 * pulse) * gap * e);
+      }
+    }
+  },
+  process(p, col, st, e) {
+    const sp = 0.24, rot = TIME * 0.16 + 0.6, pts = {};
+    for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
+      const q = rotY(rotX([x * sp, y * sp, z * sp], 0.55), rot);
+      pts[`${x},${y},${z}`] = P(p[0] + q[0], p[1] + q[1], p[2] + q[2]);
+    }
+    ctx.lineWidth = 1;
+    for (const k in pts) {
+      const [x, y, z] = k.split(',').map(Number);
+      for (const d of [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) {
+        const n = `${x + d[0]},${y + d[1]},${z + d[2]}`; if (!pts[n]) continue;
+        const flick = st > 0.5 ? 0.5 + 0.5 * Math.sin(TIME * 6 + x * 3 + y * 5 + z * 7) : 1;
+        ctx.strokeStyle = rgba(col, 0.34 * e * flick);
+        ctx.beginPath(); ctx.moveTo(pts[k].x, pts[k].y); ctx.lineTo(pts[n].x, pts[n].y); ctx.stroke();
+      }
+    }
+    for (const k in pts) { const q = pts[k]; dot(q.x, q.y, 1.9 * q.s / BASE, mix(col, C.white, 0.35), 0.9 * e); }
+  },
+  data(p, col, st, e) {
+    DATA_PTS.forEach((v, i) => {
+      const q = rotY([v[0], v[1], v[2]], TIME * 0.3 * v[3]);
+      const pp = P(p[0] + q[0], p[1] + q[1], p[2] + q[2]);
+      const tw = 0.5 + 0.5 * Math.sin(TIME * 2.2 + i * 1.7);
+      dot(pp.x, pp.y, (0.8 + 0.8 * tw) * pp.s / BASE, mix(col, C.white, 0.25 * tw), (0.22 + 0.6 * tw) * e);
+    });
+  },
+  knowledge(p, col, st, e) {
+    ctx.lineWidth = 1.2;
+    for (let j = 0; j < 6; j++) {
+      const y = -0.42 + j * 0.18, r = 0.34 - j * 0.02;
+      ctx.strokeStyle = rgba(mix(col, C.white, 0.2), (0.2 + 0.42 * (0.5 + 0.5 * Math.sin(TIME * 1.4 - j * 0.9))) * e);
+      poly(circle3(p[0], p[1] + y, p[2], r, 40)); ctx.stroke();
+    }
+    const a = P(p[0], p[1] - 0.5, p[2]), b = P(p[0], p[1] + 0.74, p[2]);
+    const g = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+    g.addColorStop(0, rgba(col, 0)); g.addColorStop(0.5, rgba(mix(col, C.white, 0.5), 0.7 * e)); g.addColorStop(1, rgba(col, 0));
+    ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    for (let k = 0; k < 5; k++) {
+      const u = frac(TIME * 0.22 * (1 - 0.6 * st) + k / 5), q = P(p[0], p[1] - 0.45 + 1.15 * u, p[2]);
+      dot(q.x, q.y, 1.8 * q.s / BASE, C.white, 0.8 * Math.sin(Math.PI * u) * e);
+    }
+  },
+};
+function drawThread(id) {
+  const p = nodePos(id), c = [0, 0, 0], m = [p[0] * 0.5, 1.0, p[2] * 0.5];
+  const st = disp[id], e = emph[id], col = mix(LAYERS[id].rgb, C.ember, strainMix(st));
+  const pts = []; for (let i = 0; i <= 40; i++) pts.push(P(...bez2(p, m, c, i / 40)));
+  ctx.lineWidth = 1 + 0.5 * e; ctx.strokeStyle = rgba(col, 0.08 + 0.2 * e); poly(pts); ctx.stroke();
+  ctx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 5; k++) {   // signals flowing in to the core (slow and bunched when strained)
+    const u = frac(TIME * 0.14 * (1 - 0.72 * st) + k / 5), w = Math.pow(u, 1 + 2.4 * st);
+    const q = P(...bez2(p, m, c, w)), a = Math.sin(Math.PI * w) * e, r = 2.1 * q.s / BASE;
+    glow(q.x, q.y, r * 4.5, col, 0.32 * a); dot(q.x, q.y, r, mix(col, C.white, 0.4), 0.95 * a);
+  }
+  for (let k = 0; k < 2; k++) {   // guidance flowing back out
+    const u = frac(TIME * 0.17 + k / 2 + 0.3), q = P(...bez2(c, m, p, u));
+    dot(q.x, q.y, 1.5 * q.s / BASE, C.white, 0.55 * Math.sin(Math.PI * u) * e);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+function drawForm(id, p) {
+  const st = disp[id], e = emph[id], col = mix(LAYERS[id].rgb, C.ember, strainMix(st));
+  const pc = P(...p), s = pc.s, hov = S.hover === id ? 1 : 0;
+  ctx.lineWidth = 1; ctx.strokeStyle = rgba(col, (0.2 + 0.15 * hov) * e); poly(circle3(p[0], GY, p[2], 0.58, 48)); ctx.stroke();
+  const g0 = P(p[0], GY, p[2]); ctx.strokeStyle = rgba(col, 0.12 * e); ctx.beginPath(); ctx.moveTo(g0.x, g0.y); ctx.lineTo(pc.x, pc.y + 0.5 * s); ctx.stroke();
+  ctx.globalCompositeOperation = 'lighter';
+  glow(pc.x, pc.y, s * (0.85 + 0.45 * st), col, (0.07 + 0.32 * st * st + 0.08 * hov) * e);
+  if (st > 0.55) { const pu = 0.5 + 0.5 * Math.sin(TIME * 3.2); glow(pc.x, pc.y, s * (1.1 + 0.3 * pu), C.ember, 0.12 * (st - 0.55) / 0.45 * e * (0.5 + 0.5 * pu)); }
+  FORMS[id](p, col, st, e);
+  ctx.globalCompositeOperation = 'source-over';
+}
+const RINGS = [{ r: 0.84, tx: 1.28, rz: 0.0, sp: 0.10 }, { r: 1.0, tx: 1.16, rz: 0.55, sp: -0.08 }, { r: 1.16, tx: 1.38, rz: -0.5, sp: 0.06 }];
+function drawOrb() {
+  const c = P(0, 0, 0), s = c.s, st = disp.experience;
+  ctx.globalCompositeOperation = 'lighter';
+  glow(c.x, c.y, s * 2.1, [190, 36, 48], 0.26);
+  glow(c.x, c.y, s * 1.05, [255, 118, 92], 0.14 + 0.1 * st);
+  for (const v of CORE_PTS) {
+    const q = rotX(rotY([v[0] * 0.56, v[1] * 0.56, v[2] * 0.56], TIME * 0.2), 0.25), pp = P(...q);
+    const f = clamp((c.z - pp.z) / 0.56 * 0.5 + 0.5, 0, 1);
+    dot(pp.x, pp.y, (0.7 + 1.1 * f) * pp.s / BASE, mix([236, 72, 80], [255, 236, 224], f), 0.16 + 0.62 * f);
+  }
+  glow(c.x, c.y, s * 0.5, [255, 230, 216], 0.5);
+  glow(c.x, c.y, s * 0.22, [255, 250, 245], 0.6);
+  RINGS.forEach((R0, i) => {   // the three promises orbit the core
+    const col = stateRGB(dispP[i]);
+    const tf = q => rotY(rotZ(rotX(q, R0.tx), R0.rz), TIME * R0.sp);
+    ctx.lineWidth = 1.3; ctx.strokeStyle = rgba(col, 0.5); poly(circle3(0, 0, 0, R0.r, 120, tf)); ctx.stroke();
+    const th = TIME * (0.7 - 0.5 * dispP[i]) + i * 2.1, b = P(...tf([R0.r * Math.cos(th), 0, R0.r * Math.sin(th)]));
+    glow(b.x, b.y, 9, col, 0.6); dot(b.x, b.y, 2.2, C.white, 0.9);
+  });
+  ctx.globalCompositeOperation = 'source-over';
+}
+function drawCoreScene() {
+  ctx.lineWidth = 1;
+  [[1.35, 0.1], [2.6, 0.07], [3.7, 0.045]].forEach(([r, a]) => { ctx.strokeStyle = rgba([230, 210, 200], a); poly(circle3(0, GY, 0, r, 140)); ctx.stroke(); });
+  for (const id of LIDS) { const p = nodePos(id), a = P(0, GY, 0), b = P(p[0], GY, p[2]); ctx.strokeStyle = rgba([230, 210, 200], 0.06); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+  for (const id of LIDS) drawThread(id);
+  const items = [...LIDS.map(id => ({ id, p: nodePos(id) })), { id: 'experience', p: [0, 0, 0] }];
+  items.forEach(it => it.z = P(...it.p).z);
+  items.sort((a, b) => b.z - a.z).forEach(it => it.id === 'experience' ? drawOrb() : drawForm(it.id, it.p));
+  // labels
+  const c = P(0, 0, 0);
+  for (const id of LIDS) {
+    const pc = P(...nodePos(id)), L = LBL[id]; if (!L) continue;
+    const near = pc.z < c.z, y = near ? pc.y + 0.74 * pc.s : pc.y - 0.8 * pc.s;
+    L.root.style.transform = `translate(${pc.x}px,${y}px) translate(-50%,${near ? '0' : '-100%'})`;
+    L.root.classList.toggle('dim', emph[id] < 0.7); L.root.classList.toggle('hover', S.hover === id);
+  }
+  if (LBL.experience) LBL.experience.root.style.transform = `translate(${c.x}px,${c.y + 1.3 * c.s}px) translate(-50%,0)`;
+}
+
+/* ================= Concept B: Glass House ================= */
+const HW = 2.5, HD = 0.8, FH = 0.38, YO = 0.2;
+const FLOORS = [{ id: 'experience', y: 0.8 }, { id: 'workflow', y: 0.3 }, { id: 'process', y: -0.2 }, { id: 'data', y: -0.7 }, { id: 'knowledge', y: -1.2 }];
+const PH = (x, y, z) => P(x, y - YO, z);
+const FP = {};
+FLOORS.forEach((f, fi) => { const r = rng(31 + fi * 17); FP[f.id] = Array.from({ length: 16 }, () => ({ z: -HD + 0.15 + r() * (2 * HD - 0.3), yj: (r() - 0.5) * 0.16, sp: 0.05 + r() * 0.05, ph: r() })); });
+
+function boxH(x0, x1, y0, y1, z0, z1, o) {
+  const V = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]].map(v => PH(...v));
+  const F = [[0, 1, 2, 3, 1.0], [5, 4, 7, 6, 0.45], [4, 0, 3, 7, 0.7], [1, 5, 6, 2, 0.7], [3, 2, 6, 7, o.top || 1.5], [4, 5, 1, 0, 0.35]];
+  F.map(f => ({ f, z: (V[f[0]].z + V[f[1]].z + V[f[2]].z + V[f[3]].z) / 4 })).sort((a, b) => b.z - a.z).forEach(({ f }) => {
+    ctx.beginPath(); ctx.moveTo(V[f[0]].x, V[f[0]].y); for (let i = 1; i < 4; i++) ctx.lineTo(V[f[i]].x, V[f[i]].y); ctx.closePath();
+    ctx.fillStyle = rgba(o.fill, o.fa * f[4]); ctx.fill();
+  });
+  ctx.lineWidth = 1; ctx.strokeStyle = rgba(o.edge, o.ea); ctx.beginPath();
+  [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([a, b]) => { ctx.moveTo(V[a].x, V[a].y); ctx.lineTo(V[b].x, V[b].y); });
+  ctx.stroke();
+  return V;
+}
+function drawFloor(f) {
+  const st = disp[f.id], e = emph[f.id], X = f.id === 'experience', hov = S.hover === f.id;
+  const col = mix(LAYERS[f.id].rgb, C.ember, strainMix(st));
+  boxH(-HW, HW, f.y, f.y + FH, -HD, HD, { fill: col, fa: (X ? 0.2 : 0.11) * (0.45 + 0.55 * e) + (hov ? 0.05 : 0), edge: mix(col, C.white, 0.4), ea: 0.26 + 0.42 * e + (hov ? 0.2 : 0), top: 1.7 });
+  ctx.globalCompositeOperation = 'lighter';
+  const c = PH(0, f.y + FH / 2, 0);
+  ctx.save(); ctx.translate(c.x, c.y); ctx.scale(1, 0.3);
+  glow(0, 0, c.s * HW * 1.1, col, ((X ? 0.12 : 0.04) + 0.34 * st * st) * e);
+  if (st > 0.55) { const pu = 0.5 + 0.5 * Math.sin(TIME * 3); glow(0, 0, c.s * HW * (0.9 + 0.15 * pu), C.ember, 0.14 * (st - 0.55) / 0.45 * e * (0.5 + 0.5 * pu)); }
+  ctx.restore();
+  for (const pt of FP[f.id]) {   // work moving across the floor (it piles up at the start when strained)
+    const u = frac(TIME * pt.sp * (1 - 0.72 * st) + pt.ph), w = Math.pow(u, 1 + 2.2 * st);
+    const q = PH(-HW + 0.12 + w * (2 * HW - 0.24), f.y + FH * 0.5 + pt.yj, pt.z);
+    dot(q.x, q.y, 1.6 * q.s / BASE, mix(col, C.white, 0.45), 0.85 * Math.sin(Math.PI * u) * e);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+function drawColumns() {
+  const xs = [-1.7, -0.6, 0.6, 1.7], yTop = 0.8 + FH / 2;
+  ctx.globalCompositeOperation = 'lighter';
+  LIDS.forEach((id, i) => {
+    const f = FLOORS.find(x => x.id === id), y0 = f.y + FH / 2, x = xs[i], z = 0.2;
+    const st = disp[id], e = emph[id], col = mix(LAYERS[id].rgb, C.ember, strainMix(st));
+    const a = PH(x, y0, z), b = PH(x, yTop, z);
+    ctx.lineWidth = 1.2; ctx.strokeStyle = rgba(col, 0.16 * e); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    for (let k = 0; k < 3; k++) {
+      const u = frac(TIME * 0.24 * (1 - 0.6 * st) + k / 3 + i * 0.17), q = PH(x, y0 + (yTop - y0) * u, z), al = Math.sin(Math.PI * u) * e;
+      glow(q.x, q.y, 7, col, 0.4 * al); dot(q.x, q.y, 1.9, mix(col, C.white, 0.5), 0.95 * al);
+    }
+    const u = frac(TIME * 0.2 + i * 0.29), q = PH(x + 0.08, yTop - (yTop - y0) * u, z);
+    dot(q.x, q.y, 1.3, C.white, 0.5 * Math.sin(Math.PI * u) * e);
+  });
+  ctx.globalCompositeOperation = 'source-over';
+}
+const RW = 2.9, RD = 0.95, RYB = 1.3, RYA = 2.05;
+function drawRoof() {
+  const V = { fl: PH(-RW, RYB, -RD), fr: PH(RW, RYB, -RD), fa: PH(0, RYA, -RD), bl: PH(-RW, RYB, RD), br: PH(RW, RYB, RD), ba: PH(0, RYA, RD) };
+  const faces = [
+    { p: ['bl', 'br', 'ba'], c: [150, 22, 34], a: 0.6 }, { p: ['bl', 'fl', 'fa', 'ba'], c: [172, 30, 42], a: 0.78 },
+    { p: ['fr', 'br', 'ba', 'fa'], c: [186, 38, 48], a: 0.8 }, { p: ['fl', 'fr', 'br', 'bl'], c: [110, 18, 28], a: 0.55 }, { p: ['fl', 'fr', 'fa'], front: true },
+  ];
+  faces.forEach(f => f.z = f.p.reduce((s, k) => s + V[k].z, 0) / f.p.length);
+  faces.sort((a, b) => b.z - a.z).forEach(f => {
+    ctx.beginPath(); f.p.forEach((k, i) => i ? ctx.lineTo(V[k].x, V[k].y) : ctx.moveTo(V[k].x, V[k].y)); ctx.closePath();
+    if (f.front) { const g = ctx.createLinearGradient(V.fa.x, V.fa.y, V.fa.x, V.fl.y); g.addColorStop(0, 'rgba(214,58,64,0.97)'); g.addColorStop(1, 'rgba(142,22,32,0.97)'); ctx.fillStyle = g; }
+    else ctx.fillStyle = rgba(f.c, f.a);
+    ctx.fill(); ctx.strokeStyle = 'rgba(255,165,152,0.32)'; ctx.lineWidth = 1; ctx.stroke();
+  });
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.strokeStyle = 'rgba(255,196,176,0.4)'; ctx.beginPath(); ctx.moveTo(V.fa.x, V.fa.y); ctx.lineTo(V.ba.x, V.ba.y); ctx.stroke();
+  ctx.globalCompositeOperation = 'source-over';
+}
+function drawHouseScene() {
+  const g = PH(0, -1.64, 0);
+  ctx.save(); ctx.translate(g.x, g.y); ctx.scale(1, 0.24); glow(0, 0, g.s * 3.6, [0, 0, 0], 0.4); ctx.restore();
+  ctx.lineWidth = 1;
+  [[3.2, 0.06], [4.4, 0.04]].forEach(([r, a]) => { ctx.strokeStyle = rgba([230, 210, 200], a); poly(circle3(0, -1.64, 0, r, 140, null, PH)); ctx.stroke(); });
+  boxH(-2.8, 2.8, -1.62, -1.3, -1.0, 1.0, { fill: [60, 54, 51], fa: 0.95, edge: [140, 124, 116], ea: 0.38, top: 1.2 });
+  for (let i = FLOORS.length - 1; i >= 0; i--) drawFloor(FLOORS[i]);
+  drawColumns();
+  drawRoof();
+  // labels
+  FLOORS.forEach(f => {
+    const L = LBL[f.id]; if (!L) return;
+    const a = PH(-HW, f.y + FH / 2, -HD), b = PH(HW, f.y + FH / 2, -HD);
+    L.root.style.width = Math.max(120, b.x - a.x - 28) + 'px';
+    L.root.style.transform = `translate(${a.x + 14}px,${(a.y + b.y) / 2}px) translateY(-50%)`;
+    L.root.classList.toggle('dim', emph[f.id] < 0.7); L.root.classList.toggle('hover', S.hover === f.id);
+  });
+  const fs = clamp(BASE * 0.1, 8.5, 11);
+  ROOFV.forEach((d, i) => { const q = PH([-2.0, -1.0, 0, 1.0, 2.0][i], 1.5, -RD); d.style.fontSize = fs + 'px'; d.style.width = (0.94 * q.s) + 'px'; d.style.transform = `translate(${q.x}px,${q.y}px) translate(-50%,-50%)`; });
+  if (FVL) { const q = PH(0, 1.78, -RD); FVL.style.transform = `translate(${q.x}px,${q.y}px) translate(-50%,-50%)`; }
+  FOUND.forEach((d, i) => { const q = PH([-2.2, -1.1, 0, 1.1, 2.2][i], -1.46, -1.0); d.style.fontSize = clamp(BASE * 0.095, 8.5, 10.5) + 'px'; d.style.width = (1.06 * q.s) + 'px'; d.style.transform = `translate(${q.x}px,${q.y}px) translate(-50%,-50%)`; });
+}
+
+/* ================= hit testing ================= */
+function hull(pts) {
+  pts = pts.slice().sort((a, b) => a.x - b.x || a.y - b.y);
+  const cr = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+  const lo = [], up = [];
+  for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (const p of pts.reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function inPoly(x, y, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i], b = poly[j];
+    if ((a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+  }
+  return inside;
+}
+function hit(mx, my) {
+  if (S.concept === 'core') {
+    let best = null, bd = 1e9;
+    for (const id of [...LIDS, 'experience']) {
+      const q = P(...(id === 'experience' ? [0, 0, 0] : nodePos(id))), d = Math.hypot(mx - q.x, my - q.y);
+      if (d < (id === 'experience' ? 0.8 : 0.7) * q.s && d < bd) { bd = d; best = id; }
+    }
+    return best;
+  }
+  for (const f of FLOORS) {
+    const pts = []; for (const x of [-HW, HW]) for (const y of [f.y, f.y + FH]) for (const z of [-HD, HD]) pts.push(PH(x, y, z));
+    if (inPoly(mx, my, hull(pts))) return f.id;
+  }
+  return null;
+}
+
+/* ================= animation loop ================= */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let TIME = 0, last = performance.now();
+const disp = {}, emph = {}, dispP = promises().map(p => p.v);
+['experience', ...LIDS].forEach(k => { disp[k] = layerStrain(k); emph[k] = 1; });
+function emphTarget(id) {
+  if (id === 'experience') return 1;
+  if (S.hover && S.hover !== 'experience') return S.hover === id ? 1 : 0.4;
+  if (S.selected) return SIT_LAYERS[S.selected].includes(id) ? 1 : 0.42;
+  return 1;
+}
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  TIME += dt * (RM ? 0.25 : 1);
+  const k1 = Math.min(1, dt * 3.5), k2 = Math.min(1, dt * 6);
+  for (const k in disp) { disp[k] += (layerStrain(k) - disp[k]) * k1; emph[k] += (emphTarget(k) - emph[k]) * k2; }
+  promises().forEach((p, i) => dispP[i] += (p.v - dispP[i]) * k1);
+  cam.yaw = (S.concept === 'house' ? -0.17 + 0.07 * Math.sin(TIME * 0.15) : 0.2 * Math.sin(TIME * 0.09)) + cam.drag;
+  cam.pitch = S.concept === 'house' ? 0.3 : 0.4;
+  ctx.clearRect(0, 0, W, H);
+  drawStreams();
+  S.concept === 'core' ? drawCoreScene() : drawHouseScene();
+  requestAnimationFrame(frame);
+}
+
+/* ================= interactions ================= */
+let toastTimer;
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3400); }
+function openLayer(id) {
+  if (id === 'experience') toast('You are here. Experience combines what the other four layers report.');
+  else toast(`In the full system, this opens the ${LAYERS[id].name} page, filtered to what sits behind this read.`);
+}
+document.querySelectorAll('.layers-nav button').forEach(b => b.addEventListener('click', () => openLayer(b.dataset.layer)));
+
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, moved: 0 }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  const r = stage.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  if (drag) {
+    const dx = e.clientX - drag.x; drag.x = e.clientX; drag.moved += Math.abs(dx);
+    cam.drag = S.concept === 'house' ? clamp(cam.drag + dx * 0.005, -0.7, 0.75) : cam.drag + dx * 0.006;
+    return;
+  }
+  const h = hit(mx, my);
+  if (h !== S.hover) S.hover = h;
+  cv.style.cursor = h ? 'pointer' : 'grab';
+});
+cv.addEventListener('pointerup', e => {
+  if (drag && drag.moved < 4) { const r = stage.getBoundingClientRect(); const h = hit(e.clientX - r.left, e.clientY - r.top); if (h) openLayer(h); }
+  drag = null;
+});
+cv.addEventListener('pointerleave', () => { if (!drag) S.hover = null; });
+
+// chips → highlight the layer in 3D
+document.querySelectorAll('.chips i, .seeing li').forEach(c => {
+  c.addEventListener('mouseenter', () => { S.hover = c.dataset.l; });
+  c.addEventListener('mouseleave', () => { S.hover = null; });
+});
+
+// time
+function setT(v) { S.t = clamp(v, 0, 3); tInput.value = S.t; refresh(); }
+tInput.addEventListener('input', () => setT(parseFloat(tInput.value)));
+let tAnim = 0;
+function animateT(to, ms = 1800) {
+  const from = S.t, start = performance.now(), id = ++tAnim;
+  const step = n => { if (id !== tAnim) return; const k = Math.min(1, (n - start) / ms), e = 1 - Math.pow(1 - k, 3); setT(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+tInput.addEventListener('pointerdown', () => tAnim++);
+
+// concept switch
+document.querySelectorAll('.concept button').forEach(b => b.addEventListener('click', () => {
+  if (S.concept === b.dataset.concept) return;
+  S.concept = b.dataset.concept; cam.drag = 0;
+  document.querySelectorAll('.concept button').forEach(x => x.classList.toggle('on', x === b));
+  stage.classList.toggle('core', S.concept === 'core'); stage.classList.toggle('house', S.concept === 'house');
+  const u = new URL(location.href); u.searchParams.set('concept', S.concept); history.replaceState(null, '', u);
+  buildLabels(); layout();
+}));
+
+// situations
+const sits = document.querySelectorAll('.sit');
+function select(id) {
+  S.selected = id;
+  sits.forEach(s => { const on = s.dataset.id === id; s.classList.toggle('open', on); s.querySelector('.sit-head').setAttribute('aria-expanded', on); });
+}
+sits.forEach(sit => {
+  const id = sit.dataset.id, tag = sit.querySelector('.tag'), tagText = tag.textContent, tagCls = tag.dataset.tag;
+  const approveBtn = sit.querySelector('[data-act=approve]'), check = sit.querySelector('.check');
+  sit.querySelector('.sit-head').addEventListener('click', () => select(S.selected === id ? null : id));
+  sit.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'approve') {
+      const boxes = [...sit.querySelectorAll('.actions input')];
+      const n = sit.classList.contains('adjusting') ? boxes.filter(x => x.checked).length : boxes.length;
+      if (!n) { toast('Select at least one action to approve.'); return; }
+      S.approved[id] = true; sit.classList.add('approved'); sit.classList.remove('adjusting');
+      approveBtn.textContent = approveBtn.dataset.label;
+      tag.textContent = 'Approved · actions running'; tag.className = 'tag t-calm';
+      sit.querySelector('.done-text').textContent = `Approved at 9:14. ${n === boxes.length ? (n === 2 ? 'Both' : 'All ' + n) : n + ' of ' + boxes.length} actions running.`;
+      refresh();
+      if (id === 's1') { toast('4 actions started. Watch the operation settle over the next few days.'); setTimeout(() => animateT(2, 2400), 500); }
+      else toast(id === 's2' ? 'Guidance update and decision re-check started.' : 'Sample review started. The limit stays at 85%.');
+    } else if (act === 'undo') {
+      S.approved[id] = false; sit.classList.remove('approved');
+      tag.textContent = tagText; tag.className = 'tag ' + tagCls;
+      refresh();
+    } else if (act === 'adjust') {
+      const on = sit.classList.toggle('adjusting');
+      approveBtn.textContent = on ? 'Approve selected' : approveBtn.dataset.label;
+      b.textContent = on ? 'Done adjusting' : 'Adjust';
+    } else if (act === 'escalate') {
+      toast('Escalated to the VP, Claims, with this read and its evidence attached.');
+    } else if (act === 'yes') {
+      check.innerHTML = '<span class="ok">Confirmed by you at 9:14. The system will weigh this in future reads.</span>';
+    } else if (act === 'no') {
+      check.classList.add('fixing'); check.querySelector('input').focus();
+    } else if (act === 'send') {
+      check.innerHTML = '<span class="ok">Thanks. Your correction is logged, and the system will re-check this read.</span>';
+      toast('Correction logged against this read.');
+    }
+  });
+});
+
+/* ================= boot ================= */
+document.querySelectorAll('.concept button').forEach(x => x.classList.toggle('on', x.dataset.concept === S.concept));
+stage.classList.toggle('core', S.concept === 'core'); stage.classList.toggle('house', S.concept === 'house');
+buildLabels(); layout();
+window.addEventListener('resize', layout);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
