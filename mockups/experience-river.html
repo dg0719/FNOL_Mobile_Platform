@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claims River · Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, senior, operational; the system speaks in plain sentences.
+   IDEA: the claims operation as a river of digital threads, flowing left to right through seven stages.
+   PICTURE: a living, wavy river; where risk builds, the water rises and turns red and the flow slows.
+   COLOUR and TYPE: warm charcoal ground, cool river light, red reserved for risk, amber for watch; Instrument Serif for the read, Geist for everything else.
+   LAYOUT: verdict top left, river across the stage, stage detail in the right panel, Now to Next slider below. */
+:root{
+  --bg: oklch(0.175 0.012 35);
+  --bg-2: oklch(0.198 0.013 35);
+  --bg-3: oklch(0.245 0.015 35);
+  --line: oklch(0.32 0.014 35 / .65);
+  --ink: oklch(0.95 0.008 70);
+  --ink-2: oklch(0.80 0.012 60);
+  --ink-3: oklch(0.64 0.014 50);
+  --brand: oklch(0.52 0.19 25);
+  --red: oklch(0.66 0.2 25);
+  --amber: oklch(0.83 0.12 78);
+  --calm: oklch(0.82 0.075 190);
+  --ex: oklch(0.64 0.18 22);
+  --wf: oklch(0.70 0.14 290);
+  --pc: oklch(0.80 0.13 75);
+  --di: oklch(0.74 0.13 155);
+  --kn: oklch(0.70 0.13 255);
+  --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Geist", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}
+[data-l=workflow]{--lc:var(--wf)} [data-l=process]{--lc:var(--pc)} [data-l=data]{--lc:var(--di)} [data-l=knowledge]{--lc:var(--kn)} [data-l=experience]{--lc:var(--ex)}
+[data-s=steady]{--sc:var(--calm)} [data-s=watch]{--sc:var(--amber)} [data-s=strain]{--sc:var(--red)} [data-s=done]{--sc:var(--calm)}
+
+.app{display:grid;grid-template-rows:60px minmax(0,1fr);height:100vh;min-height:720px}
+.top{display:flex;align-items:center;gap:24px;padding:0 20px 0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{color:var(--ex)}
+.layers-nav{display:flex;gap:2px;flex:1;overflow:hidden}
+.layers-nav button{all:unset;display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:8px;color:var(--ink-3);font-size:13px;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s}
+.layers-nav button i{width:7px;height:7px;border-radius:2px;background:var(--lc)}
+.layers-nav button:hover{color:var(--ink-2)}
+.layers-nav button.on{color:var(--ink);background:var(--bg-3)}
+.layers-nav button:focus-visible{outline:2px solid var(--ink-3)}
+.mock{font-size:11.5px;color:var(--ink-3);border:1px dashed var(--line);border-radius:8px;padding:5px 9px;white-space:nowrap}
+.who{display:flex;gap:10px;align-items:center;white-space:nowrap}
+.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:oklch(0.32 0.05 28);font-size:12px;font-weight:600}
+.who b{font-weight:500;font-size:13px;display:block}
+.who small{display:block;color:var(--ink-3);font-size:11.5px}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) 412px;min-height:0}
+.stage{position:relative;overflow:hidden;min-height:0;outline:none;
+  background:radial-gradient(1100px 520px at 50% 64%, oklch(0.215 0.02 230 / .55) 0%, transparent 70%), var(--bg)}
+canvas#river{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.labels{position:absolute;inset:0;pointer-events:none;z-index:2}
+
+.topblock{position:absolute;left:32px;top:28px;max-width:min(680px, calc(100% - 64px));z-index:3;pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-3);margin-bottom:12px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--calm);box-shadow:0 0 0 3px oklch(0.82 0.075 190 / .16)}
+.eyebrow.proj i{background:var(--amber);box-shadow:0 0 0 3px oklch(0.83 0.12 78 / .16)}
+.verdict{font:400 clamp(26px,2.4vw,36px)/1.1 var(--serif);margin:0 0 18px;text-wrap:balance}
+.verdict em{font-style:italic}
+.promises{display:flex;gap:28px;list-style:none;padding:0;margin:0}
+.promises li{display:grid;grid-template-columns:14px 1fr;column-gap:9px;max-width:210px}
+.promises li::before{content:"";grid-row:span 2;width:9px;height:9px;border-radius:50%;margin-top:4px;border:2px solid var(--sc)}
+.promises b{font-weight:500;font-size:13px;white-space:nowrap}
+.promises b span{color:var(--sc);margin-left:6px;font-size:12.5px}
+.promises small{font-size:12px;color:var(--ink-3);line-height:1.35}
+
+.stg{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:140px;text-align:center;cursor:pointer;padding:8px 8px 9px;border-radius:12px;pointer-events:auto;transition:background .25s,box-shadow .25s}
+.stg:hover{background:oklch(0.24 0.015 35 / .72)}
+.stg.sel{background:oklch(0.255 0.016 35 / .9);box-shadow:inset 0 0 0 1px var(--line)}
+.stg:focus-visible{outline:2px solid var(--ink-3);outline-offset:2px}
+.stg .nm{display:block;font-size:13px;font-weight:600;line-height:1.2;text-wrap:balance}
+.stg .m{display:block;font-size:12px;color:var(--ink-2);line-height:1.3;margin-top:6px;text-wrap:balance}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;line-height:1;padding:4px 7px;border-radius:999px;color:var(--sc);background:color-mix(in oklch, var(--sc) 12%, transparent);margin-top:6px;white-space:nowrap}
+.pill::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.end{position:absolute;left:0;top:0;font-size:12px;color:var(--ink-3);line-height:1.35;width:150px}
+.end b{display:block;color:var(--ink-2);font-weight:500;font-size:12.5px}
+
+.time{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:min(540px, calc(100% - 64px));z-index:3}
+.time-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--ink-3)}
+.time-head b{font-weight:500;color:var(--ink-2)}
+.time-head #tlabel{color:var(--ink);font-weight:500}
+.time input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:6px 0 0;cursor:pointer;--p:0%;--tc:var(--red)}
+.time input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--tc) var(--p),oklch(0.34 0.014 35) var(--p))}
+.time input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:oklch(0.34 0.014 35)}
+.time input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--tc)}
+.time input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);margin-top:-7px;box-shadow:0 0 0 5px oklch(0.95 0.008 70 / .1)}
+.time input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--ink)}
+.time input[type=range]:focus-visible{outline:none}
+.time input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px oklch(0.95 0.008 70 / .3)}
+.ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.time-note{text-align:center;font-size:12px;color:var(--ink-3);margin-top:8px}
+.toast{position:absolute;left:50%;bottom:124px;transform:translate(-50%,10px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease);z-index:5;max-width:min(520px,90%);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* panel */
+.panel{background:var(--bg-2);border-left:1px solid var(--line);overflow-y:auto;padding:20px 26px 28px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.pnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px;font-size:12.5px;color:var(--ink-3)}
+.pnav button{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);color:var(--ink-2);font-size:16px;transition:background .2s}
+.pnav button:hover{background:var(--bg-3)}
+.pnav button:disabled{opacity:.3;cursor:default;background:none}
+.pnav button:focus-visible{outline:2px solid var(--ink-3)}
+.panel h2{font:400 34px/1.05 var(--serif);margin:10px 0 6px;text-wrap:balance}
+.panel .sub{color:var(--ink-3);font-size:13px;margin:0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 20px;padding:14px 0;border-block:1px solid var(--line)}
+.figs b{display:block;font-size:22px;font-weight:500;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+.figs span{display:block;font-size:12px;color:var(--ink-3);margin-top:5px;line-height:1.3}
+.panel h4{font-size:12.5px;font-weight:500;color:var(--ink-3);margin:20px 0 8px}
+.read{font:400 21px/1.22 var(--serif);margin:0;text-wrap:pretty}
+.lyr{list-style:none;margin:0;padding:0}
+.lyr li{display:grid;grid-template-columns:122px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-3);line-height:1.4;cursor:default}
+.lyr li:last-child{border-bottom:0}
+.lyr li b{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.lyr li b::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;margin-top:5px;background:var(--lc)}
+.lyr li.flag{color:var(--ink)}
+.lyr li.flag b{color:var(--ink)}
+.sitbox{margin-top:22px;padding:16px 16px 14px;border-radius:14px;background:oklch(0.22 0.014 35);border:1px solid var(--line)}
+.sitbox .k{font-size:12px;color:var(--ink-3)}
+.sitbox .t{display:block;font-size:16px;font-weight:500;line-height:1.3;margin:6px 0 0;text-wrap:pretty}
+.sitbox h4{margin-top:16px}
+.risk{font-size:13px;color:var(--ink-2);border-left:2px solid var(--red);padding:1px 0 1px 11px;margin:0}
+.actions{list-style:none;counter-reset:a;padding:0;margin:0}
+.actions li{counter-increment:a;display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.actions li:last-child{border-bottom:0}
+.actions li::before{content:counter(a);font-size:12px;color:var(--ink-3);padding-top:1px}
+.actions label{display:flex;gap:8px;align-items:flex-start}
+.actions input{display:none;margin:3px 0 0;accent-color:var(--brand)}
+.adjusting .actions input{display:block}
+.actions em{grid-column:2;font-style:normal;color:var(--ink-3);font-size:12px}
+.actions em.you{color:var(--amber)}
+.decide{display:flex;gap:8px;margin:16px 0 12px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;padding:10px 14px;border-radius:9px;font-size:13px;font-weight:500;border:1px solid var(--line);color:var(--ink);transition:background .2s,transform .1s}
+.btn:hover{background:var(--bg-3)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--ink-3);outline-offset:2px}
+.btn.primary{background:var(--brand);border-color:transparent;color:oklch(0.98 0.01 30)}
+.btn.primary:hover{background:oklch(0.57 0.19 25)}
+.btn.small{padding:6px 10px;font-size:12px}
+.done{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 12px;padding:11px 12px;border-radius:10px;background:oklch(0.82 0.075 190 / .09);border:1px solid oklch(0.82 0.075 190 / .25);font-size:12.5px;color:var(--calm)}
+.link{all:unset;cursor:pointer;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;font-size:12.5px}
+.link:focus-visible{outline:2px solid var(--ink-3)}
+.check{display:flex;align-items:center;gap:6px 8px;font-size:12.5px;color:var(--ink-3);flex-wrap:wrap}
+.check .ok{color:var(--calm)}
+.fix{display:flex;width:100%;gap:6px;margin-top:4px}
+.fix input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);font:inherit;font-size:13px}
+.fix input:focus{outline:none;border-color:var(--ink-3)}
+.conf{font-size:12px;color:var(--ink-3);margin-top:12px}
+.quiet{margin-top:22px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.quiet .link{margin-left:4px}
+.foot{margin-top:24px;font-size:11.5px;color:var(--ink-3)}
+
+@media (max-width:1240px){ main{grid-template-columns:minmax(0,1fr) 372px} .layers-nav button{padding:7px 8px;font-size:12.5px} }
+@media (max-width:1080px){ .layers-nav{display:none} }
+@media (max-width:980px){ body{overflow:auto} .app{height:auto} main{grid-template-columns:1fr} .stage{height:800px} .panel{border-left:0;border-top:1px solid var(--line)} }
+@media (max-width:760px){ .stg{width:112px} .stg .m{display:none} .promises{flex-direction:column;gap:10px} .end{display:none} .mock{display:none} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5.5 9v10.5h13V9"/><circle cx="12" cy="14" r="2.2" fill="currentColor" stroke="none"/></svg>
+      <span>Operations Hub</span>
+    </div>
+    <nav class="layers-nav" aria-label="Operating model layers">
+      <button type="button" class="on" data-l="experience" data-layer="experience" aria-current="page"><i></i>Experience</button>
+      <button type="button" data-l="workflow" data-layer="workflow"><i></i>Workflow &amp; Orchestration</button>
+      <button type="button" data-l="process" data-layer="process"><i></i>Process &amp; Context</button>
+      <button type="button" data-l="data" data-layer="data"><i></i>Data &amp; Insights</button>
+      <button type="button" data-l="knowledge" data-layer="knowledge"><i></i>Knowledge</button>
+    </nav>
+    <span class="mock">Mockup · river concept</span>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">J</span>
+      <div><b>Jordan · Claims Director</b><small>Fri 4 Dec · 9:12 AM</small></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" tabindex="-1" aria-label="The claims river: claims flowing through seven stages">
+      <canvas id="river" role="img" aria-label="A river of digital threads flowing left to right through seven claim stages. Where risk builds, the river rises and turns red."></canvas>
+      <div class="labels" id="labels"></div>
+      <div class="topblock" id="topblock">
+        <div class="eyebrow" id="eyebrow"><i></i><span id="eyebrowText">Claims operation, right now</span></div>
+        <h1 class="verdict" id="verdict"></h1>
+        <ul class="promises" id="promises" aria-label="How well the operation is keeping its three promises"></ul>
+      </div>
+      <div class="time">
+        <div class="time-head"><b>Now → Next</b><span id="tlabel">Now · Fri 4 Dec</span></div>
+        <input type="range" id="t" min="0" max="3" step="0.01" value="0" aria-label="Look ahead in time">
+        <div class="ticks"><span>Now</span><span>Mon</span><span>Wed</span><span>Next Fri</span></div>
+        <div class="time-note" id="tnote">Drag to see where the river is heading</div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+    <aside class="panel" id="panel" aria-label="Stage detail" aria-live="polite"></aside>
+  </main>
+</div>
+
+<script>
+{
+/* ============ helpers ============ */
+const TAU = Math.PI * 2;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${clamp(a, 0, 1).toFixed(3)})`;
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const $ = s => document.querySelector(s);
+const COL = { red: [240, 74, 72], amber: [242, 188, 100], calm: [140, 212, 214], white: [248, 246, 240] };
+const BASES = [[86, 128, 186], [118, 188, 214], [200, 236, 240]];  // far, mid, near threads
+const LIDS = ['workflow', 'process', 'data', 'knowledge'];
+const LNAME = { workflow: 'Workflow', process: 'Process & Context', data: 'Data & Insights', knowledge: 'Knowledge' };
+const stateOf = v => v >= 0.6 ? { k: 'strain', w: 'At risk' } : v >= 0.33 ? { k: 'watch', w: 'Watch' } : { k: 'steady', w: 'Flowing' };
+const stateRGB = v => v >= 0.6 ? COL.red : v >= 0.33 ? COL.amber : COL.calm;
+const DAYS = ['Fri 4 Dec', 'Mon 7 Dec', 'Wed 9 Dec', 'Fri 11 Dec'];
+const DAYWORD = ['today', 'Monday', 'Wednesday', 'next Friday'];
+
+/* ============ model ============ */
+const S = { t: 0, approved: { s1: false, s2: false, s3: false }, sel: 2, hover: -1, adjusting: {}, checks: {} };
+function sev(id, t = S.t) {
+  const a = S.approved[id];
+  if (id === 's1') return a ? clamp(0.72 * (0.8 - 0.24 * t), 0.06, 1) : clamp(0.72 + 0.095 * t, 0, 1);
+  if (id === 's2') return a ? clamp(0.5 * (0.7 - 0.22 * t), 0.05, 1) : clamp(0.46 + 0.06 * t, 0, 1);
+  return a ? clamp(0.38 * (0.7 - 0.22 * t), 0.05, 1) : clamp(0.38 + 0.12 * t, 0, 1);
+}
+function metrics(t = S.t) {
+  const a = S.approved, surge = clamp(t - 1, 0, 2) / 2;
+  return {
+    surge, newClaims: Math.round(412 + 120 * surge),
+    waiting: Math.round(a.s1 ? 214 * Math.max(0.08, 1 - 0.3 * t) : 214 + 39 * t),
+    evDays: a.s1 ? Math.max(4.5, 11.4 - 2.3 * t) : 11.4 + 2.1 * t,
+    days: a.s1 ? Math.max(6.5, 9 - t) : 9 + 2.7 * t,
+    noUpdate: Math.round(a.s1 ? 0 : 214 + 39 * t),
+    searches: Math.round(a.s2 ? 140 * Math.max(0.1, 0.45 - 0.12 * t) : 140 + 18 * t),
+    auto: Math.round(a.s3 ? 83 - 1.2 * t : 83 + 1.2 * t),
+  };
+}
+
+const SITS = {
+  s1: { title: 'Doctors’ reports are stuck, and the jam is spreading', spans: 'Triage, Evidence gathering and Assessment',
+    risk: 'By next Friday, decisions take 17 days instead of 9. About 60 claimants miss their first benefit payment, and the employer is likely to escalate.',
+    actions: [['Connect the follow-up agent to the new clinic portal', 'Workflow team · today'], ['Make senior review risk-based for mental-health claims', 'Your decision', 1], ['Send the employer surge to Team B', 'Automatic once approved'], ['Send a status update to the 214 waiting claimants', 'Automatic once approved']],
+    approve: 'Approve all 4', conf: 'Confidence: high · three layers point the same way',
+    toast: '4 actions started. Watch the river settle over the next few days.' },
+  s2: { title: 'Newer assessors are applying the offset rule differently', spans: null,
+    risk: 'Benefit amounts keep varying. Some claimants are overpaid and later asked to pay it back, which costs trust.',
+    actions: [['Put the updated guidance into the assessor workspace as a checklist step', 'Knowledge team · today'], ['Re-check the 30 recent decisions: AI flags, a senior confirms', 'Team leads · this week'], ['Hold a 15-minute huddle with first-year assessors', 'Team leads · Monday']],
+    approve: 'Approve all 3', conf: 'Confidence: medium · one layer, clear pattern in 30 decisions',
+    toast: 'Guidance update and decision re-check started.' },
+  s3: { title: 'AI auto-approvals on small health claims are drifting up', spans: null,
+    risk: 'It crosses the 85% limit on Tuesday. Auto-approval then pauses and about 900 claims drop into the manual queue.',
+    actions: [['Have a person review a sample of 50 auto-approved claims', 'Quality team · by Monday'], ['Keep the 85% limit while the sample runs', 'Your decision', 1]],
+    approve: 'Approve both', conf: 'Confidence: medium · two layers, early signal',
+    toast: 'Sample review started. The limit stays at 85%.' },
+};
+
+const STAGES = [
+  { id: 'intake', name: 'Notification & intake', what: 'Claims arrive from claimants, employers and advisors, and eligibility is checked.', sit: null, flags: ['data'],
+    strain: (a, t, m) => 0.14 + (a.s1 ? 0.12 : 0.36) * m.surge,
+    label: (a, f, m) => f ? `${m.newClaims} new claims expected` : '412 new claims this week',
+    figs: (a, f, m) => [[m.newClaims, f ? 'new claims expected next week' : 'new claims this week'], ['78%', 'handled digitally end to end'], ['96%', 'contacted within 24 hours']],
+    read: (a, f) => !f ? 'Intake is flowing. The pressure building for next week comes from one employer’s restructuring, and it will land further down the river.'
+      : a.s1 ? 'The employer surge is arriving and going straight to Team B, so it skips the bottleneck.'
+      : 'The employer surge is arriving. Intake can absorb it, but every extra claim joins the queue already stuck at evidence gathering.',
+    layers: m => ({ workflow: 'Digital intake handles 78% of new claims end to end.', process: 'Eligibility checks are automated for group plans.', data: 'An employer client announced a restructuring. About 120 extra claims are expected from Monday.', knowledge: 'Intake guidance is current, with no unusual searches.' }),
+    quiet: 'Nothing needs you here. The surge is already covered by the evidence-gathering situation.', goto: 2 },
+  { id: 'triage', name: 'Triage & assignment', what: 'Claims are scored for complexity, routed to the right team and given a claim plan.', sit: 's1', flags: ['process', 'workflow'],
+    strain: (a, t) => a.s1 ? clamp(0.42 * (0.75 - 0.25 * t), 0.1, 1) : clamp(0.42 + 0.06 * t, 0, 1),
+    label: a => a.s1 ? 'Risk-based routing is live' : 'All mental-health claims go to 3 seniors',
+    figs: a => [['0.8 days', 'average time in triage'], ['64', 'claims in triage now'], [a.s1 ? '15%' : '40%', a.s1 ? 'of complex work on seniors' : 'of complex work on 3 people']],
+    read: a => a.s1 ? 'Risk-based routing is live. Seniors now get only the claims that need them.'
+      : 'Triage is quick, but one rule is sending too much work to three people. That rule is feeding the jam further down the river.',
+    layers: m => ({ workflow: 'Three senior assessors now hold 40% of the complex queue.', process: 'Since the 1 Nov rule change, every mental-health claim goes to senior review.', data: 'Risk scores say only a third of those claims need a senior.', knowledge: 'A risk-based routing guide exists but is not switched on.' }) },
+  { id: 'evidence', name: 'Evidence gathering', what: 'Medical reports, employer statements and claimant statements are collected.', sit: 's1', flags: ['workflow', 'data'],
+    strain: () => sev('s1'),
+    label: (a, f, m) => a.s1 ? `${m.waiting} reports being chased` : `${m.waiting} waiting on doctors’ reports`,
+    figs: (a, f, m) => [[m.waiting, a.s1 ? 'reports being chased' : 'claims waiting on doctors’ reports'], [`${m.evDays.toFixed(1)} days`, 'average time in this stage'], ['5 days', 'target']],
+    read: (a, f, m, day) => a.s1 ? 'The follow-up agent is chasing reports through the new portal again. The backlog clears over the next few days.'
+      : f ? `By ${day}, ${m.waiting} claims are stuck here and the employer surge is joining them. Assessment will run dry, then flood.`
+      : 'This is where the river is backing up. Reports from one clinic network stopped arriving when it changed portals, and nothing downstream can move without them.',
+    layers: m => ({ workflow: 'Northshore Clinic Network moved to a new portal on 26 Nov. Our follow-up agent can’t reach it.', process: 'Requests to this network still default to fax.', data: '61% of the waiting claims are with that one network.', knowledge: 'There is no playbook yet for a partner changing portals.' }) },
+  { id: 'assessment', name: 'Assessment', what: 'Assessors review coverage, medical evidence and eligibility.', sit: 's1', flags: ['workflow'],
+    strain: (a, t) => a.s1 ? clamp(0.38 * (0.8 - 0.25 * t), 0.12, 1) : clamp(0.36 + 0.1 * t, 0, 1),
+    label: (a, f) => a.s1 ? 'Seniors back under 100% load' : f ? 'Flood expected when reports land' : 'Seniors at 130% load',
+    figs: a => [['188', 'claims in assessment'], ['3.1 days', 'average time in this stage'], [a.s1 ? '96%' : '130%', 'senior assessor load']],
+    read: (a, f) => a.s1 ? 'Work is spread across both teams, and seniors are back under 100% load.'
+      : f ? 'Files stuck upstream start landing all at once. Seniors can’t absorb it, so decisions slip.'
+      : 'Assessment is keeping pace for now, but the work is uneven. Seniors are overloaded while others wait for files stuck upstream.',
+    layers: m => ({ workflow: 'Senior assessors are at 130% load while others are at 82%.', process: 'Decision authority limits are unchanged.', data: 'Throughput will dip about 30% next week as evidence dries up, then spike.', knowledge: 'Precedent search is used on 64% of complex claims.' }) },
+  { id: 'decision', name: 'Decision & communication', what: 'Claims are approved, pended or declined, and claimants are told.', sit: 's3', flags: ['process', 'data'],
+    strain: (a, t) => Math.max(sev('s3'), a.s1 ? 0.1 : 0.2 + 0.08 * t),
+    label: (a, f, m) => a.s3 ? 'AI sample review running' : m.auto >= 85 ? 'AI over its limit, paused' : `AI auto-approving ${m.auto}%`,
+    figs: (a, f, m) => [[`${Math.round(m.days)} days`, 'average time to a decision'], ['7 days', 'target'], [`${m.auto}%`, 'small health claims auto-approved']],
+    read: (a, f, m) => a.s3 ? 'A person is reviewing a sample of the AI’s approvals. The limit stays at 85% while that runs.'
+      : m.auto >= 85 ? 'The AI has crossed its 85% approval limit, so auto-approval has paused and small health claims are piling into the manual queue.'
+      : 'Decisions are going out on time, but the AI is approving more small health claims each day. It’s probably the new fee guide, but it’s your call, not the AI’s.',
+    layers: m => ({ workflow: 'Decision letters go out the same day for 97% of claims.', process: `AI auto-approvals on health and dental claims under $500 rose from 71% to ${m.auto}%. The limit is 85%.`, data: 'Most of the rise is dental claims since the new provincial fee guide.', knowledge: 'Decline wording was reviewed last month.' }) },
+  { id: 'payment', name: 'Benefit payment', what: 'Benefits are calculated, offsets applied and payments set up.', sit: 's2', flags: ['knowledge', 'data'],
+    strain: () => sev('s2'),
+    label: a => a.s2 ? 'Offset guidance now in workspace' : 'Offset applied 3 different ways',
+    figs: () => [['290', 'payments set up this week'], ['94%', 'first payments on time (target 98%)'], ['23', 'recalculations this month']],
+    read: a => a.s2 ? 'The updated offset guidance now sits in the assessor workspace, and the 30 recent decisions are being re-checked.'
+      : 'Money is going out, but not always the right amount. Newer assessors are applying the CPP Disability offset three different ways.',
+    layers: m => ({ workflow: 'Payment runs are on schedule.', process: 'The offset rule was updated on 15 Oct.', data: 'The last 30 decisions apply the offset three different ways.', knowledge: `The CPP Disability offset guidance was searched ${m.searches} times today, mostly by first-year assessors.` }) },
+  { id: 'recovery', name: 'Case management & return to work', what: 'Ongoing support, periodic reviews and return-to-work plans.', sit: null, flags: [],
+    strain: (a, t) => a.s1 ? 0.14 : 0.16 + 0.03 * t,
+    label: () => '87% of plans on track',
+    figs: () => [['2,940', 'active cases'], ['87%', 'return-to-work plans on track'], ['112', 'reviews due this week']],
+    read: () => 'This stretch of the river is healthy. Return-to-work plans are on track, and the new mental-health guide is being used.',
+    layers: m => ({ workflow: 'Rehab referrals go out within 5 days for 92% of cases.', process: 'Periodic reviews are on schedule.', data: 'The return-to-work rate is up 3 points this quarter.', knowledge: '80% of case managers use the new mental-health return-to-work guide.' }),
+    quiet: 'Nothing needs you here. The system will raise this stage if anything changes.' },
+];
+const stageStrain = i => STAGES[i].strain(S.approved, S.t, metrics());
+const openCount = () => ['s1', 's2', 's3'].filter(k => !S.approved[k]).length;
+
+function promises() {
+  const a = S.approved, m = metrics(), s1 = sev('s1'), s2 = sev('s2'), s3 = sev('s3');
+  return [
+    { name: 'Connected', v: s1, why: a.s1 ? 'Clinic handoffs restored, claims moving again' : 'Handoffs to one clinic network have broken' },
+    { name: 'Clear', v: Math.max(s2 * 0.9, a.s1 ? s1 * 0.5 : s1 * 0.86), why: !a.s1 ? `${m.noUpdate} claimants have had no update in 5+ days` : !a.s2 ? 'Assessors unsure how to apply the offset rule' : 'Claimants and assessors know the next step' },
+    { name: 'Easy & trusted', v: Math.max(s3 * 1.05, s2 * 0.75), why: !a.s3 ? 'AI approvals drifting toward their limit' : !a.s2 ? 'Benefit amounts vary between assessors' : 'Decisions consistent and within limits' },
+  ];
+}
+function verdict() {
+  const a = S.approved, m = metrics(), fut = S.t > 0.12, day = DAYWORD[Math.round(S.t)], n = openCount();
+  if (!a.s1) return fut ? `If nothing changes, disability claimants will wait <em>${Math.round(m.days)} days</em> for a decision by ${day}, up from 9 today.`
+    : 'Claims are flowing, but the river is <em>backing up at evidence gathering</em>. The cause is how we’re set up, not how many claims we have.';
+  if (!n) return 'Everything that needed you is moving. The river runs <em>clear into next week</em>.';
+  if (!fut) return `Evidence is moving again. ${n === 2 ? 'Two smaller situations' : 'One smaller situation'}, at ${[!a.s3 && 'decision', !a.s2 && 'payment'].filter(Boolean).join(' and ')}, still need${n === 2 ? '' : 's'} a look.`;
+  return m.days <= 7.01 ? `With today’s changes, disability decisions are <em>back to the 7-day target</em> by ${day}.` : `With today’s changes, disability decisions improve to <em>${Math.round(m.days)} days</em> by ${day}.`;
+}
+
+/* ============ DOM ============ */
+const stage = $('#stage'), labelsEl = $('#labels'), topblock = $('#topblock'), panel = $('#panel');
+const tInput = $('#t');
+const LBL = STAGES.map((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'stg'; b.dataset.i = i;
+  b.innerHTML = `<span class="nm">${s.name}</span><span class="pill"></span><span class="m"></span>`;
+  b.addEventListener('click', () => select(i));
+  b.addEventListener('mouseenter', () => S.hover = i); b.addEventListener('mouseleave', () => S.hover = -1);
+  labelsEl.append(b);
+  return { root: b, pill: b.querySelector('.pill'), m: b.querySelector('.m') };
+});
+const SRC = Object.assign(document.createElement('div'), { className: 'end', innerHTML: '<b>New claims flow in</b>from claimants, employers and advisors' });
+const MOUTH = Object.assign(document.createElement('div'), { className: 'end', innerHTML: '<b>Claimants supported</b>paid, informed and back at work' });
+MOUTH.style.textAlign = 'right';
+labelsEl.append(SRC, MOUTH);
+
+function refresh() {
+  const a = S.approved, fut = S.t > 0.12, m = metrics();
+  $('#verdict').innerHTML = verdict();
+  $('#eyebrow').classList.toggle('proj', fut);
+  $('#eyebrowText').textContent = fut ? `Claims operation, projected for ${DAYS[Math.round(S.t)]}` : 'Claims operation, right now';
+  $('#promises').innerHTML = promises().map(p => { const s = stateOf(p.v); return `<li data-s="${s.k}"><b>${p.name}<span>${s.k === 'steady' ? 'Strong' : s.k === 'watch' ? 'Watch' : 'Under strain'}</span></b><small>${p.why}</small></li>`; }).join('');
+  STAGES.forEach((s, i) => {
+    const st = stateOf(stageStrain(i)), L = LBL[i];
+    L.root.dataset.s = st.k; L.pill.textContent = st.w; L.m.textContent = s.label(a, fut, m);
+    L.root.setAttribute('aria-label', `${s.name}: ${st.w}. ${s.label(a, fut, m)}`);
+    L.root.classList.toggle('sel', i === S.sel);
+  });
+  $('#tlabel').textContent = fut ? `Projected · ${DAYS[Math.round(S.t)]}` : 'Now · Fri 4 Dec';
+  $('#tnote').textContent = !fut ? 'Drag to see where the river is heading' : a.s1 ? 'Projection includes the actions you approved' : 'Projection if nothing changes';
+  tInput.style.setProperty('--p', (S.t / 3 * 100) + '%');
+  tInput.style.setProperty('--tc', a.s1 ? 'var(--calm)' : 'var(--red)');
+  updatePanel();
+}
+
+/* ============ panel ============ */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function tagFor(i) {
+  const s = STAGES[i];
+  if (s.sit && S.approved[s.sit]) return { k: 'done', w: 'Approved · actions running' };
+  return stateOf(stageStrain(i));
+}
+function renderPanel() {
+  const i = S.sel, s = STAGES[i], sit = s.sit ? SITS[s.sit] : null, id = s.sit;
+  let sitHTML = '';
+  if (sit) {
+    const ap = S.approved[id], adj = !!S.adjusting[id], chk = S.checks[id];
+    sitHTML = `<div class="sitbox ${adj ? 'adjusting' : ''}" data-sit="${id}">
+      <span class="k">${sit.spans ? `One situation across ${sit.spans}` : 'Situation at this stage'}</span>
+      <span class="t">${sit.title}</span>
+      <h4>If we do nothing</h4><p class="risk">${sit.risk}</p>
+      <h4>What to do</h4>
+      <ol class="actions">${sit.actions.map((x, k) => `<li><label><input type="checkbox" data-k="${k}" ${(S.adjusting[id + 'c'] || [])[k] === false ? '' : 'checked'}><span>${x[0]}</span></label><em class="${x[2] ? 'you' : ''}">${x[1]}</em></li>`).join('')}</ol>
+      ${ap ? `<div class="done"><span>${esc(S.approved[id + 'msg'] || 'Approved. Actions running.')}</span><button type="button" class="link" data-act="undo">Undo</button></div>`
+           : `<div class="decide"><button type="button" class="btn primary" data-act="approve">${adj ? 'Approve selected' : sit.approve}</button><button type="button" class="btn" data-act="adjust">${adj ? 'Done adjusting' : 'Adjust'}</button><button type="button" class="btn" data-act="escalate">Escalate</button></div>`}
+      <div class="check">${chk === 'yes' ? '<span class="ok">Confirmed by you at 9:14. The system will weigh this in future reads.</span>'
+        : chk === 'sent' ? '<span class="ok">Thanks. Your correction is logged, and the system will re-check this read.</span>'
+        : `<span>Is this read right?</span><button type="button" class="btn small" data-act="yes">Yes</button><button type="button" class="btn small" data-act="no">Not quite</button>${chk === 'fixing' ? '<div class="fix"><input type="text" placeholder="What’s the real cause?" aria-label="What is the real cause?"><button type="button" class="btn small" data-act="send">Send</button></div>' : ''}`}</div>
+      <div class="conf">${sit.conf}</div></div>`;
+  } else {
+    sitHTML = `<div class="quiet">${s.quiet}${s.goto != null ? `<button type="button" class="link" data-go-to="${s.goto}">Go to ${STAGES[s.goto].name.toLowerCase()}</button>` : ''}</div>`;
+  }
+  panel.innerHTML = `
+    <div class="pnav"><button type="button" data-step="-1" aria-label="Previous stage" ${i === 0 ? 'disabled' : ''}>&#8249;</button><span>Stage ${i + 1} of ${STAGES.length}</span><button type="button" data-step="1" aria-label="Next stage" ${i === STAGES.length - 1 ? 'disabled' : ''}>&#8250;</button></div>
+    <span class="pill" id="ptag"></span>
+    <h2>${s.name}</h2>
+    <p class="sub">${s.what}</p>
+    <div class="figs" id="pfigs"></div>
+    <h4>What’s happening here</h4>
+    <p class="read" id="pread"></p>
+    <h4>What the layers are telling us</h4>
+    <ul class="lyr" id="playr"></ul>
+    ${sitHTML}
+    <p class="foot">Mockup with illustrative data. Click any stage on the river, or use the arrows above.</p>`;
+  updatePanel();
+}
+function updatePanel() {
+  const i = S.sel, s = STAGES[i], a = S.approved, fut = S.t > 0.12, m = metrics(), tg = tagFor(i);
+  const ptag = $('#ptag'); if (!ptag) return;
+  ptag.dataset.s = tg.k; ptag.textContent = tg.w;
+  $('#pfigs').innerHTML = s.figs(a, fut, m).map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+  $('#pread').textContent = s.read(a, fut, m, DAYWORD[Math.round(S.t)]);
+  const L = s.layers(m);
+  $('#playr').innerHTML = LIDS.map(l => `<li data-l="${l}" class="${s.flags.includes(l) && !(s.sit && a[s.sit]) ? 'flag' : ''}"><b>${LNAME[l]}</b><span>${L[l]}</span></li>`).join('');
+}
+function select(i) { const n = clamp(i, 0, STAGES.length - 1); if (n !== S.sel) panel.scrollTop = 0; S.sel = n; LBL.forEach((L, k) => L.root.classList.toggle('sel', k === S.sel)); renderPanel(); }
+
+panel.addEventListener('click', e => {
+  const step = e.target.closest('[data-step]'); if (step) { select(S.sel + +step.dataset.step); return; }
+  const go = e.target.closest('[data-go-to]'); if (go) { select(+go.dataset.goTo); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = STAGES[S.sel].sit, sit = SITS[id], act = b.dataset.act; if (!sit) return;
+  if (act === 'approve') {
+    const boxes = [...panel.querySelectorAll('.actions input')];
+    const n = S.adjusting[id] ? boxes.filter(x => x.checked).length : boxes.length;
+    if (!n) { toast('Select at least one action to approve.'); return; }
+    S.approved[id] = true; S.adjusting[id] = false;
+    S.approved[id + 'msg'] = `Approved at 9:14. ${n === boxes.length ? (n === 2 ? 'Both' : 'All ' + n) : n + ' of ' + boxes.length} actions running.`;
+    renderPanel(); refresh(); toast(sit.toast);
+    if (id === 's1') setTimeout(() => animateT(2, 2600), 500);
+  } else if (act === 'undo') { S.approved[id] = false; renderPanel(); refresh(); }
+  else if (act === 'adjust') { S.adjusting[id] = !S.adjusting[id]; renderPanel(); }
+  else if (act === 'escalate') toast('Escalated to the VP, Claims, with this read and its evidence attached.');
+  else if (act === 'yes') { S.checks[id] = 'yes'; renderPanel(); }
+  else if (act === 'no') { S.checks[id] = 'fixing'; renderPanel(); const inp = panel.querySelector('.fix input'); if (inp) inp.focus(); }
+  else if (act === 'send') { S.checks[id] = 'sent'; renderPanel(); toast('Correction logged against this read.'); }
+});
+panel.addEventListener('change', e => {
+  const cb = e.target.closest('.actions input'); if (!cb) return;
+  const id = STAGES[S.sel].sit, arr = S.adjusting[id + 'c'] || (S.adjusting[id + 'c'] = []);
+  arr[+cb.dataset.k] = cb.checked;
+});
+
+let toastTimer;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3400); }
+document.querySelectorAll('.layers-nav button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.layer === 'experience') toast('You are here. Experience reads the other four layers and shows what they mean for the river.');
+  else toast(`In the full system, this opens the ${b.textContent.trim()} page, filtered to ${STAGES[S.sel].name.toLowerCase()}.`);
+}));
+
+/* ============ time ============ */
+function setT(v) { S.t = clamp(v, 0, 3); tInput.value = S.t; refresh(); }
+tInput.addEventListener('input', () => { tAnim++; setT(parseFloat(tInput.value)); });
+let tAnim = 0;
+function animateT(to, ms) {
+  const from = S.t, start = performance.now(), id = ++tAnim;
+  const step = n => { if (id !== tAnim) return; const k = Math.min(1, (n - start) / ms), e = 1 - Math.pow(1 - k, 3); setT(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ============ river ============ */
+const cv = $('#river'), ctx = cv.getContext('2d');
+const N = 180, YC = new Float32Array(N), HWA = new Float32Array(N), LSA = new Float32Array(N);
+let W = 0, H = 0, RY = 0, A = 20, HW0 = 40, RISE = 80, POOL = 20, DEPTH = 18, SIG = 60, SX = [];
+const TH = (() => { const out = []; for (let i = 0; i < 74; i++) { const r = rng(101 + i * 7); out.push({ o: r() * 2 - 1, z: r(), ph: r() * TAU, f: 0.006 + r() * 0.012, sp: 0.5 + r() * 0.9, amp: 2.5 + r() * 5.5 }); } return out.sort((a, b) => b.z - a.z); })();
+const PARTS = (() => { const r = rng(4242), out = []; for (let i = 0; i < 300; i++) out.push({ th: TH[(r() * TH.length) | 0], x: r(), v: 0.75 + r() * 0.5, len: 3 + r() * 7 }); return out; })();
+const disp = STAGES.map((_, i) => stageStrain(i));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function layout() {
+  const r = stage.getBoundingClientRect(); W = r.width; H = r.height;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const top = topblock.getBoundingClientRect().bottom - r.top, ah = Math.max(280, H - top - 124);
+  RY = top + ah * 0.6; A = ah * 0.04; HW0 = clamp(ah * 0.085, 26, 46); RISE = ah * 0.17; POOL = HW0 * 0.55; DEPTH = HW0 * 0.45;
+  SX = STAGES.map((_, i) => W * (0.1 + i * 0.8 / (STAGES.length - 1)));
+  SIG = W * 0.8 / (STAGES.length - 1) * 0.4;
+}
+function computeRiver() {
+  for (let k = 0; k < N; k++) {
+    const x = k / (N - 1) * W, u = x / W; let rise = 0, pool = 0, ls = 0;
+    for (let i = 0; i < SX.length; i++) {
+      const d = x - SX[i], st = disp[i], g = Math.exp(-d * d / (2 * SIG * SIG));
+      rise += Math.pow(st, 1.7) * g; pool += st * Math.exp(-d * d / (2 * (SIG * 0.85) ** 2));
+      ls = Math.max(ls, st * Math.exp(-d * d / (2 * (SIG * 0.9) ** 2)));
+    }
+    YC[k] = RY + A * Math.sin(u * TAU * 1.05 + TIME * 0.22) + A * 0.45 * Math.sin(u * TAU * 2.6 - TIME * 0.17 + 1) - rise * RISE;
+    HWA[k] = HW0 + pool * POOL; LSA[k] = ls;
+  }
+}
+const at = (arr, x) => { const f = clamp(x / W, 0, 1) * (N - 1), k = Math.min(N - 2, f | 0), t = f - k; return arr[k] * (1 - t) + arr[k + 1] * t; };
+function riverRGB(base, ls) { let c = mix(base, COL.amber, clamp((ls - 0.3) / 0.18, 0, 1) * 0.85); return mix(c, COL.red, clamp((ls - 0.52) / 0.14, 0, 1)); }
+function grad(base) {
+  const g = ctx.createLinearGradient(0, 0, W, 0);
+  for (let j = 0; j <= 30; j++) { const k = Math.round(j / 30 * (N - 1)), u = j / 30; g.addColorStop(u, rgba(riverRGB(base, LSA[k]), Math.min(1, u / 0.06, (1 - u) / 0.05))); }
+  return g;
+}
+const threadY = (th, x, yc, hw, ls) => yc + th.o * hw * (1 - 0.3 * th.z) - th.z * DEPTH + th.amp * (1 + 1.8 * ls) * Math.sin(x * th.f + TIME * th.sp + th.ph);
+function glow(x, y, r, c, a) { if (a <= 0.004 || r <= 0) return; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(c, a)); g.addColorStop(0.5, rgba(c, a * 0.3)); g.addColorStop(1, rgba(c, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
+
+let TIME = 0, last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; TIME += dt * (RM ? 0.25 : 1);
+  STAGES.forEach((_, i) => disp[i] += (stageStrain(i) - disp[i]) * Math.min(1, dt * 3));
+  computeRiver();
+  ctx.clearRect(0, 0, W, H);
+  const mid = grad(BASES[1]);
+
+  // soft body of the river
+  ctx.globalAlpha = 0.07; ctx.fillStyle = mid; ctx.beginPath();
+  for (let k = 0; k < N; k++) ctx.lineTo(k / (N - 1) * W, YC[k] - HWA[k] - DEPTH - 8);
+  for (let k = N - 1; k >= 0; k--) ctx.lineTo(k / (N - 1) * W, YC[k] + HWA[k] + 8);
+  ctx.fill(); ctx.globalAlpha = 1;
+
+  // risk glow rising from stages that are under strain
+  ctx.globalCompositeOperation = 'lighter';
+  SX.forEach((x, i) => {
+    const st = disp[i]; if (st < 0.34) return;
+    const y = at(YC, x) - DEPTH * 0.5, c = stateRGB(st), pu = 0.78 + 0.22 * Math.sin(TIME * 2.4 + i);
+    glow(x, y, 120 + 120 * st, c, 0.26 * st * st * pu);
+    const h = 230 * st, g = ctx.createLinearGradient(0, y - h, 0, y);
+    g.addColorStop(0, rgba(c, 0)); g.addColorStop(1, rgba(c, 0.12 * st * st * pu));
+    ctx.fillStyle = g; ctx.fillRect(x - 46, y - h, 92, h);
+  });
+  ctx.globalCompositeOperation = 'source-over';
+
+  // selected and hovered stage: a quiet vertical beam
+  [[S.sel, 0.07], [S.hover, 0.04]].forEach(([i, a]) => {
+    if (i < 0 || (i === S.sel && a < 0.06 && S.hover === S.sel)) return;
+    const x = SX[i], y = at(YC, x), g = ctx.createLinearGradient(0, y - 190, 0, y + 150);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.55, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(x - 32, y - 190, 64, 340);
+  });
+
+  // threads, far to near
+  const grads = BASES.map(grad);
+  for (const th of TH) {
+    ctx.strokeStyle = grads[th.z > 0.66 ? 0 : th.z > 0.33 ? 1 : 2];
+    ctx.lineWidth = 0.5 + 1.15 * (1 - th.z); ctx.globalAlpha = 0.14 + 0.5 * (1 - th.z);
+    ctx.beginPath();
+    for (let k = 0; k < N; k++) { const x = k / (N - 1) * W, y = threadY(th, x, YC[k], HWA[k], LSA[k]); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  // claims moving as light; they slow and bunch where the river is under strain
+  ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  for (const p of PARTS) {
+    const x0 = p.x * W, ls0 = at(LSA, x0);
+    p.x += dt * (RM ? 0.25 : 1) * 0.05 * p.v * (1 - 0.84 * ls0);
+    if (p.x > 1) p.x -= 1;
+    const x = p.x * W, ls = at(LSA, x), yc = at(YC, x), hw = at(HWA, x);
+    const y = threadY(p.th, x, yc, hw, ls), xb = x - p.len, yb = threadY(p.th, xb, at(YC, xb), at(HWA, xb), at(LSA, xb));
+    const edge = Math.min(1, p.x / 0.06, (1 - p.x) / 0.05), near = 1 - p.th.z;
+    ctx.strokeStyle = rgba(mix(COL.white, riverRGB(COL.white, ls), 0.9), (0.25 + 0.65 * near) * edge);
+    ctx.lineWidth = 0.8 + 1.4 * near;
+    ctx.beginPath(); ctx.moveTo(xb, yb); ctx.lineTo(x, y); ctx.stroke();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+
+  // stage markers, connectors and labels
+  SX.forEach((x, i) => {
+    const yc = at(YC, x), hw = at(HWA, x), st = disp[i], c = stateRGB(stageStrain(i));
+    const above = i % 2 === 0, sel = i === S.sel, hov = i === S.hover;
+    const ny = above ? yc - hw - DEPTH - 14 : yc + hw + 12;
+    const ly = above ? ny - 14 : ny + 14;
+    ctx.strokeStyle = 'rgba(240,232,224,0.22)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, above ? yc - DEPTH * 0.5 : yc - DEPTH * 0.5); ctx.lineTo(x, ly); ctx.stroke();
+    const r = sel ? 7 : hov ? 6 : 4.5;
+    if (st >= 0.6) { const pu = 0.5 + 0.5 * Math.sin(TIME * 3); ctx.strokeStyle = rgba(c, 0.5 * (1 - pu)); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, ny, r + 4 + 10 * pu, 0, TAU); ctx.stroke(); }
+    ctx.fillStyle = 'rgb(38,32,30)'; ctx.strokeStyle = rgba(c, 1); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, ny, r, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = rgba(c, 1); ctx.beginPath(); ctx.arc(x, ny, r * 0.42, 0, TAU); ctx.fill();
+    if (sel) { ctx.strokeStyle = 'rgba(248,244,236,0.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, ny, r + 6, 0, TAU); ctx.stroke(); }
+    LBL[i].root.style.transform = `translate(${x}px,${ly}px) translate(-50%,${above ? '-100%' : '0'})`;
+  });
+  const y0 = at(YC, 2) + at(HWA, 2) + 24, y1 = at(YC, W - 2) + at(HWA, W - 2) + 24;
+  SRC.style.transform = `translate(24px,${y0}px)`;
+  MOUTH.style.transform = `translate(${W - 174}px,${y1}px)`;
+  requestAnimationFrame(frame);
+}
+
+// pointer on the river selects the nearest stage
+function stageAt(mx, my) {
+  if (!SX.length) return -1;
+  let best = -1, bd = 1e9; SX.forEach((x, i) => { const d = Math.abs(mx - x); if (d < bd) { bd = d; best = i; } });
+  const span = W * 0.8 / (STAGES.length - 1), yc = at(YC, SX[best]), hw = at(HWA, SX[best]);
+  return bd < span * 0.48 && my > yc - hw - DEPTH - 40 && my < yc + hw + 40 ? best : -1;
+}
+cv.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); const i = stageAt(e.clientX - r.left, e.clientY - r.top); S.hover = i; cv.style.cursor = i >= 0 ? 'pointer' : 'default'; });
+cv.addEventListener('pointerleave', () => S.hover = -1);
+cv.addEventListener('click', e => { const r = stage.getBoundingClientRect(); const i = stageAt(e.clientX - r.left, e.clientY - r.top); if (i >= 0) select(i); });
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea')) return;
+  if (e.key === 'ArrowRight') select(S.sel + 1); else if (e.key === 'ArrowLeft') select(S.sel - 1);
+});
+
+/* ============ boot ============ */
+renderPanel(); refresh(); layout();
+window.addEventListener('resize', layout);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
